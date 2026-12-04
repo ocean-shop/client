@@ -11,6 +11,7 @@ import {
   clearAuthSessionCookies,
   setAuthSessionCookies,
 } from "./app/shared/auth/helpers/auth-session-cookies";
+import { readClientIpHelper } from "./app/shared/auth/helpers/read-client-ip";
 
 const isProtectedPath = (pathname: string) => {
   return AUTH_PROTECTED_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
@@ -36,7 +37,11 @@ export const proxy = async (request: NextRequest) => {
     return isProtected && !refreshToken ? redirectToLogin(request) : NextResponse.next();
   }
 
-  const tokens = await refreshAuthSession(refreshToken, request.headers.get("user-agent"));
+  const tokens = await refreshAuthSession(
+    refreshToken,
+    request.headers.get("user-agent"),
+    readClientIpHelper(request.headers)
+  );
 
   if (!tokens) {
     const response = isProtected ? redirectToLogin(request) : NextResponse.next();

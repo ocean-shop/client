@@ -10,6 +10,7 @@ export const CABINET_PROFILE_PATH = `${AUTH_CABINET_PAGE_PATH}/profile`;
 export const CABINET_ORDERS_PATH = `${AUTH_CABINET_PAGE_PATH}/orders`;
 export const CABINET_FAVORITES_PATH = `${AUTH_CABINET_PAGE_PATH}/favorites`;
 export const CABINET_ADDRESSES_PATH = `${AUTH_CABINET_PAGE_PATH}/addresses`;
+export const CABINET_SESSIONS_PATH = `${AUTH_CABINET_PAGE_PATH}/sessions`;
 
 export const CABINET_MENU_ITEMS: CabinetMenuItem[] = [
   { href: CABINET_HOME_PATH, icon: "space_dashboard", label: "Огляд", shortLabel: "Огляд" },
@@ -22,6 +23,7 @@ export const CABINET_MENU_ITEMS: CabinetMenuItem[] = [
     shortLabel: "Замовлення",
   },
   { href: CABINET_FAVORITES_PATH, icon: "favorite", label: "Обране", shortLabel: "Обране" },
+  { href: CABINET_SESSIONS_PATH, icon: "devices", label: "Активні сесії", shortLabel: "Сесії" },
 ];
 
 export const CABINET_LOGOUT_LABEL = "Вийти";

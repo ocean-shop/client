@@ -11,6 +11,18 @@ export const AUTH_PROTECTED_PATHS = [AUTH_CABINET_PAGE_PATH];
 export const AUTH_API_URL = `${process.env.API_BASE_URL}/user/auth`;
 export const AUTH_CLIENT_API_URL = `${AUTH_API_URL}/client`;
 
+/**
+ * The backend sees this server, not the visitor, so the visitor's IP is forwarded in this header
+ * and recorded against the session (shown on the cabinet's "Активні сесії" page).
+ */
+export const AUTH_CLIENT_IP_HEADER = "X-Client-Ip";
+/** Set by the hosting proxy; `x-real-ip` is a single address, `x-forwarded-for` a list. */
+export const AUTH_REAL_IP_HEADER = "x-real-ip";
+export const AUTH_FORWARDED_FOR_HEADER = "x-forwarded-for";
+export const AUTH_FORWARDED_FOR_SEPARATOR = ",";
+/** Longest textual IPv6 address; anything longer is not an IP. */
+export const AUTH_CLIENT_IP_MAX_LENGTH = 45;
+
 /** Reported when the backend accepted the code but sent no tokens back: a bad gateway reply. */
 export const AUTH_MISSING_SESSION_STATUS = 502;
 
