@@ -12,6 +12,7 @@ export const parseShopSettingsHelper = (response: ShopSettingsResponse | null): 
       isPhoneLoginEnabled: response.usePhoneLogin === true,
       isAutomaticPaymentEnabled: response.useAutomaticPayment === true,
       isOneClickPurchaseEnabled: response.useOneClickPurchase === true,
+      isCouponsEnabled: response.useCoupons === true,
     },
     colorScheme: parseShopColorSchemeHelper(response.colorScheme),
   };

@@ -31,6 +31,9 @@ export const CabinetOrderLine = ({ item, isLast }: CabinetOrderLineProps) => {
         ) : (
           <span className={CABINET_ORDER_LINE_NAME_CLASS_NAME}>{item.name}</span>
         )}
+        {item.variationLabel && (
+          <span className="text-[12.5px] text-muted">{item.variationLabel}</span>
+        )}
         {item.sku && (
           <span className="text-[12.5px] text-muted-light">
             {CABINET_ORDER_LINE_SKU_PREFIX} {item.sku}

@@ -2,8 +2,10 @@ import { formatProductPriceHelper } from "@/app/shared/products/helpers/format-p
 import { CheckoutSummaryRow } from "./components/checkout-summary-row/checkout-summary-row";
 import {
   CHECKOUT_SUMMARY_COD_LABEL,
+  CHECKOUT_SUMMARY_COUPON_LABEL,
   CHECKOUT_SUMMARY_DELIVERY_LABEL,
   CHECKOUT_SUMMARY_DISCOUNT_LABEL,
+  CHECKOUT_SUMMARY_DISCOUNT_PREFIX,
   CHECKOUT_SUMMARY_ITEMS_LABEL,
   CHECKOUT_SUMMARY_TOTAL_LABEL,
 } from "./constants/checkout-summary-totals.constants";
@@ -12,6 +14,7 @@ import type { CheckoutSummaryTotalsProps } from "./types/checkout-summary-totals
 export const CheckoutSummaryTotals = ({
   cartTotals,
   totals,
+  couponCode,
   carrierLabel,
 }: CheckoutSummaryTotalsProps) => {
   return (
@@ -24,9 +27,19 @@ export const CheckoutSummaryTotals = ({
         label={CHECKOUT_SUMMARY_DISCOUNT_LABEL}
         className="font-medium text-accent"
       >
-        {cartTotals.discount > 0 && "−"}
+        {cartTotals.discount > 0 && CHECKOUT_SUMMARY_DISCOUNT_PREFIX}
         {formatProductPriceHelper(cartTotals.discount)}
       </CheckoutSummaryRow>
+
+      {couponCode && totals.couponDiscount > 0 && (
+        <CheckoutSummaryRow
+          label={CHECKOUT_SUMMARY_COUPON_LABEL(couponCode)}
+          className="font-medium text-accent"
+        >
+          {CHECKOUT_SUMMARY_DISCOUNT_PREFIX}
+          {formatProductPriceHelper(totals.couponDiscount)}
+        </CheckoutSummaryRow>
+      )}
 
       <CheckoutSummaryRow label={CHECKOUT_SUMMARY_DELIVERY_LABEL(carrierLabel)}>
         {formatProductPriceHelper(totals.shipping)}

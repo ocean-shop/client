@@ -6,7 +6,9 @@ import { SurfaceCard } from "@/app/ui/surface-card/surface-card";
 import { CheckoutSuccessInfo } from "./components/checkout-success-info/checkout-success-info";
 import { CheckoutSuccessItem } from "./components/checkout-success-item/checkout-success-item";
 import {
+  CHECKOUT_SUCCESS_COUPON_LABEL,
   CHECKOUT_SUCCESS_DELIVERY,
+  CHECKOUT_SUCCESS_DISCOUNT_PREFIX,
   CHECKOUT_SUCCESS_ESTIMATE,
   CHECKOUT_SUCCESS_PAYMENT,
   CHECKOUT_SUCCESS_PAYMENT_STATUS,
@@ -42,6 +44,16 @@ export const CheckoutSuccessDetails = ({ order }: CheckoutSuccessDetailsProps) =
           <CheckoutSuccessItem key={item.id} item={item} />
         ))}
       </div>
+
+      {order.coupon && (
+        <div className="flex justify-between text-sm font-medium text-accent">
+          <span>{CHECKOUT_SUCCESS_COUPON_LABEL(order.coupon.code)}</span>
+          <span>
+            {CHECKOUT_SUCCESS_DISCOUNT_PREFIX}
+            {formatProductPriceHelper(order.coupon.discount)}
+          </span>
+        </div>
+      )}
 
       <div className="flex items-baseline justify-between">
         <span className="text-[15px] font-semibold text-foreground">

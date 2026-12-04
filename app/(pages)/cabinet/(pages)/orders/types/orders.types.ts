@@ -16,15 +16,28 @@ export type UserOrderStepConfig = {
   label: string;
 };
 
-/** One order line as the backend lists it; `product` is `null` once the product is deleted. */
+/**
+ * One order line as the backend lists it; `product` / `variation` are `null` once deleted from the
+ * catalog. One order may hold several variations of a product, so lines are keyed by their own id.
+ */
 export type UserOrderItem = {
+  id: string;
   orderId: string;
   productId: string;
+  /** Set for a variable product's line; `null` on lines placed before variations were stored. */
+  variationId: string | null;
+  /** Catalog price at the time of the order, before any promo code. */
   unitPrice: string;
   quantity: number;
   product: {
     id: string;
     name: string;
+    sku: string | null;
+  } | null;
+  variation: {
+    id: string;
+    name: string | null;
+    title: string | null;
     sku: string | null;
   } | null;
 };
@@ -43,6 +56,8 @@ export type UserOrder = {
   subtotalAmount: string;
   discountAmount: string;
   totalAmount: string;
+  /** The promo code applied to the order; its discount is `discountAmount`. */
+  couponCode: string | null;
   paymentMethod: OrderPaymentMethod;
   paymentStatus: UserOrderPaymentStatus;
   shippingMethod: DeliveryCarrier;
@@ -72,6 +87,8 @@ export type UserOrderStepView = {
 export type UserOrderItemView = {
   id: string;
   name: string;
+  /** Title of the ordered variation; `null` for a product without variations. */
+  variationLabel: string | null;
   sku: string | null;
   image: string | null;
   href: string | null;
@@ -108,6 +125,9 @@ export type UserOrderView = {
   amounts: {
     subtotal: number;
     discount: number;
+    /** Set when the discount came from a promo code rather than sale prices. */
+    couponCode: string | null;
+    /** `0` when the order carries no delivery amount; the carrier's tariff applies then. */
     delivery: number;
     total: number;
   };

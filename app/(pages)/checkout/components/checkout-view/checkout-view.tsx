@@ -33,6 +33,7 @@ export const CheckoutView = ({
     setDelivery,
     payment,
     setPayment,
+    coupon,
     cartTotals,
     totals,
     hint,
@@ -57,6 +58,7 @@ export const CheckoutView = ({
             items={items}
             cartTotals={cartTotals}
             totals={totals}
+            coupon={coupon}
             carrierLabel={getCheckoutCarrierHelper(delivery.carrier).label}
             hint={hint}
             isPlacing={isPlacing}

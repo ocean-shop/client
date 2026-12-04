@@ -14,6 +14,7 @@ export const SHOP_SETTINGS_FALLBACK_FEATURES: ShopFeatures = {
   isPhoneLoginEnabled: false,
   isAutomaticPaymentEnabled: false,
   isOneClickPurchaseEnabled: false,
+  isCouponsEnabled: false,
 };
 
 /**

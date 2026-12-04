@@ -16,3 +16,5 @@ export const CHECKOUT_SUCCESS_PAYMENT_STATUS: Record<CheckoutPaymentMethod, stri
 };
 
 export const CHECKOUT_SUCCESS_TOTAL_LABEL = "Разом";
+export const CHECKOUT_SUCCESS_COUPON_LABEL = (code: string) => `Промокод ${code}`;
+export const CHECKOUT_SUCCESS_DISCOUNT_PREFIX = "−";
