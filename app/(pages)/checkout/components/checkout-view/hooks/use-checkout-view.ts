@@ -23,6 +23,7 @@ import type {
   CheckoutOrderDraft,
 } from "../../../types/checkout.types";
 import { createCheckoutOrderHelper } from "../helpers/create-checkout-order";
+import { useCheckoutCoupon } from "./use-checkout-coupon";
 
 /** The form's state, the totals derived from it and placing the order. */
 export const useCheckoutView = (
@@ -39,9 +40,10 @@ export const useCheckoutView = (
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isPlacing, setIsPlacing] = useState(false);
   const [isPlaced, setIsPlaced] = useState(false);
+  const coupon = useCheckoutCoupon(items, contact.phone);
 
   const cartTotals = calculateCartTotalsHelper(items);
-  const totals = calculateCheckoutTotalsHelper(cartTotals, delivery, payment);
+  const totals = calculateCheckoutTotalsHelper(cartTotals, delivery, payment, coupon.applied);
   const error = validateCheckoutFormHelper(contact, delivery);
 
   const placeOrder = async (draft: CheckoutOrderDraft) => {
@@ -67,9 +69,10 @@ export const useCheckoutView = (
   const handlePlace = () => {
     setIsSubmitted(true);
 
-    if (error || isPlacing) return;
+    // While the code is being re-quoted the shown total may be out of date, so wait for it.
+    if (error || isPlacing || coupon.isPending) return;
 
-    placeOrder({ contact, delivery, payment, items, cartTotals, totals });
+    placeOrder({ contact, delivery, payment, items, coupon: coupon.applied, totals });
   };
 
   return {
@@ -82,6 +85,7 @@ export const useCheckoutView = (
     setDelivery,
     payment,
     setPayment,
+    coupon,
     cartTotals,
     totals,
     hint: isSubmitted ? error : null,

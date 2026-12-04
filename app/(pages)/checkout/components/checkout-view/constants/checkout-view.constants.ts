@@ -25,3 +25,7 @@ export const CHECKOUT_BREADCRUMB_ITEMS: BreadcrumbItem[] = [
 ];
 
 export const CHECKOUT_ORDER_ERROR_TOAST_TITLE = "Не вдалося оформити замовлення";
+
+export const CHECKOUT_COUPON_QUERY_KEY = "checkout-coupon";
+/** A coupon's limits can run out at any moment, so a quote is trusted only briefly. */
+export const CHECKOUT_COUPON_STALE_TIME_MS = 30 * 1000;

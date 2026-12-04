@@ -3,6 +3,8 @@ import { Button } from "@/app/ui/button/button";
 import { MaterialIcon } from "@/app/ui/material-icon/material-icon";
 import { SurfaceCard } from "@/app/ui/surface-card/surface-card";
 import {
+  CABINET_ORDER_SUMMARY_COUPON_LABEL,
+  CABINET_ORDER_SUMMARY_DELIVERY_CARRIER_RATES_LABEL,
   CABINET_ORDER_SUMMARY_DELIVERY_LABEL,
   CABINET_ORDER_SUMMARY_DISCOUNT_LABEL,
   CABINET_ORDER_SUMMARY_DISCOUNT_PREFIX,
@@ -23,7 +25,11 @@ export const CabinetOrderSummary = ({ order, onRepeat }: CabinetOrderSummaryProp
       </div>
       {amounts.discount > 0 && (
         <div className="flex justify-between gap-3 font-medium text-accent">
-          <span>{CABINET_ORDER_SUMMARY_DISCOUNT_LABEL}</span>
+          <span>
+            {amounts.couponCode
+              ? CABINET_ORDER_SUMMARY_COUPON_LABEL(amounts.couponCode)
+              : CABINET_ORDER_SUMMARY_DISCOUNT_LABEL}
+          </span>
           <span>
             {CABINET_ORDER_SUMMARY_DISCOUNT_PREFIX}
             {formatProductPriceHelper(amounts.discount)}
@@ -32,7 +38,11 @@ export const CabinetOrderSummary = ({ order, onRepeat }: CabinetOrderSummaryProp
       )}
       <div className="flex justify-between gap-3">
         <span>{CABINET_ORDER_SUMMARY_DELIVERY_LABEL}</span>
-        <span>{formatProductPriceHelper(amounts.delivery)}</span>
+        <span>
+          {amounts.delivery > 0
+            ? formatProductPriceHelper(amounts.delivery)
+            : CABINET_ORDER_SUMMARY_DELIVERY_CARRIER_RATES_LABEL}
+        </span>
       </div>
       <div className="flex items-baseline justify-between gap-3 border-t border-border-soft pt-3">
         <span className="text-[15px] font-semibold text-foreground">

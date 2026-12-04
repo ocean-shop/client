@@ -1,6 +1,9 @@
 import type { UserOrder } from "../types/orders.types";
 
-/** Checkout folds delivery and the cash-on-delivery fee into the total, so they are what is left over. */
+/**
+ * Older orders folded delivery and the cash-on-delivery fee into the total, so they are what is
+ * left over. The backend now prices orders itself and leaves delivery out, which yields `0`.
+ */
 export const getUserOrderDeliveryAmountHelper = ({
   subtotalAmount,
   discountAmount,

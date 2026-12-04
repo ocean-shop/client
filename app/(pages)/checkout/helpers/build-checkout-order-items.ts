@@ -1,26 +1,15 @@
 import type { CartItem } from "@/app/shared/cart/types/cart.types";
-import type { CreateOrderItemRequest } from "@/app/shared/orders/types/orders.types";
-import { roundCheckoutAmountHelper } from "./round-checkout-amount";
+import type { OrderItemRequest } from "@/app/shared/orders/types/orders.types";
 
 /**
- * The backend keys order lines by product and knows nothing of variations, so two variations of
- * one product merge into a single line priced at their average.
+ * One order line per cart line. A cart line's `id` is its variation's id for a variable product
+ * and the product's own id otherwise, so only a differing id is sent as `variationId`. No price is
+ * sent: the backend prices every line from the catalog.
  */
-export const buildCheckoutOrderItemsHelper = (items: CartItem[]): CreateOrderItemRequest[] => {
-  const lines = new Map<string, { quantity: number; amount: number }>();
-
-  items.forEach((item) => {
-    const line = lines.get(item.productId) ?? { quantity: 0, amount: 0 };
-
-    lines.set(item.productId, {
-      quantity: line.quantity + item.quantity,
-      amount: line.amount + Number(item.price) * item.quantity,
-    });
-  });
-
-  return Array.from(lines, ([productId, { quantity, amount }]) => ({
+export const buildCheckoutOrderItemsHelper = (items: CartItem[]): OrderItemRequest[] => {
+  return items.map(({ id, productId, quantity }) => ({
     productId,
-    unitPrice: roundCheckoutAmountHelper(amount / quantity),
+    ...(id !== productId && { variationId: id }),
     quantity,
   }));
 };

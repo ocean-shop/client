@@ -27,6 +27,7 @@ export type ShopSettingsResponse = {
   usePhoneLogin?: unknown;
   useAutomaticPayment?: unknown;
   useOneClickPurchase?: unknown;
+  useCoupons?: unknown;
   colorScheme?: unknown;
 };
 
@@ -36,6 +37,8 @@ export type ShopFeatures = {
   isPhoneLoginEnabled: boolean;
   isAutomaticPaymentEnabled: boolean;
   isOneClickPurchaseEnabled: boolean;
+  /** Promo codes at checkout. */
+  isCouponsEnabled: boolean;
 };
 
 export type ShopSettings = {

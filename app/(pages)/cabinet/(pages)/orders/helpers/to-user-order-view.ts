@@ -48,6 +48,7 @@ export const toUserOrderViewHelper = (
     amounts: {
       subtotal: Number(order.subtotalAmount),
       discount: Number(order.discountAmount),
+      couponCode: order.couponCode ?? null,
       delivery: getUserOrderDeliveryAmountHelper(order),
       total: Number(order.totalAmount),
     },
