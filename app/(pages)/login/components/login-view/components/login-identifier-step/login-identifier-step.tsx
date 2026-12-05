@@ -26,7 +26,7 @@ export const LoginIdentifierStep = ({
   error,
   isRequesting,
   socialProviders,
-  isSocialReady,
+  readySocialProviders,
   onChange,
   onSubmit,
   onSocialSelect,
@@ -81,7 +81,7 @@ export const LoginIdentifierStep = ({
 
       <LoginSocialButtons
         providers={socialProviders}
-        isReady={isSocialReady}
+        readyProviders={readySocialProviders}
         onSelect={onSocialSelect}
       />
 

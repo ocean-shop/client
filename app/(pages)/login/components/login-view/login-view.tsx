@@ -4,7 +4,10 @@ import Script from "next/script";
 import { LoginCodeStep } from "./components/login-code-step/login-code-step";
 import { LoginIdentifierStep } from "./components/login-identifier-step/login-identifier-step";
 import { LoginSocialStep } from "./components/login-social-step/login-social-step";
-import { LOGIN_APPLE_SDK_URL, LOGIN_VIEW_CARD_CLASS_NAME } from "./constants/login-view.constants";
+import {
+  LOGIN_FACEBOOK_SDK_URL,
+  LOGIN_VIEW_CARD_CLASS_NAME,
+} from "./constants/login-view.constants";
 import { useLoginView } from "./hooks/use-login-view";
 import type { LoginViewProps } from "./types/login-view.types";
 
@@ -30,7 +33,7 @@ export const LoginView = ({ redirectTo, socialClientIds }: LoginViewProps) => {
           error={login.identifierError}
           isRequesting={login.isRequesting}
           socialProviders={login.socialProviders}
-          isSocialReady={login.isSocialReady}
+          readySocialProviders={login.readySocialProviders}
           onChange={login.handleIdentifierChange}
           onSubmit={login.handleIdentifierSubmit}
           onSocialSelect={login.handleSocialSelect}
@@ -58,7 +61,13 @@ export const LoginView = ({ redirectTo, socialClientIds }: LoginViewProps) => {
 
   return (
     <div className={LOGIN_VIEW_CARD_CLASS_NAME}>
-      {socialClientIds.apple && <Script src={LOGIN_APPLE_SDK_URL} strategy="afterInteractive" />}
+      {socialClientIds.facebook && (
+        <Script
+          src={LOGIN_FACEBOOK_SDK_URL}
+          strategy="afterInteractive"
+          onReady={login.handleFacebookSdkReady}
+        />
+      )}
       {renderStep()}
     </div>
   );

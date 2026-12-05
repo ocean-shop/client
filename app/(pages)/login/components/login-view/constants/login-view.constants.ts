@@ -36,10 +36,14 @@ export const LOGIN_GOOGLE_PROMPT = "select_account";
 /** What Google puts in `error` when the visitor declines access. */
 export const LOGIN_GOOGLE_CANCEL_ERROR = "access_denied";
 
-export const LOGIN_APPLE_SDK_URL =
-  "https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/uk_UA/appleid.auth.js";
-export const LOGIN_APPLE_SCOPE = "name email";
-/** Must be listed as a Return URL on the Apple Services ID, together with the shop's domain. */
-export const LOGIN_APPLE_REDIRECT_PATH = "/login";
-/** Errors Apple JS rejects with when the visitor closes the window or cancels. */
-export const LOGIN_APPLE_CANCEL_ERRORS = ["popup_closed_by_user", "user_cancelled_authorize"];
+export const LOGIN_FACEBOOK_SDK_URL = "https://connect.facebook.net/uk_UA/sdk.js";
+/** Same Graph API version the backend pins, so both sides see the same token behaviour. */
+export const LOGIN_FACEBOOK_GRAPH_VERSION = "v24.0";
+export const LOGIN_FACEBOOK_SCOPE = "public_profile,email";
+/**
+ * Asks again for a permission the visitor declined before: without the email the backend cannot
+ * create the account.
+ */
+export const LOGIN_FACEBOOK_AUTH_TYPE = "rerequest";
+/** `FB.login` reports this status once the visitor has granted access. */
+export const LOGIN_FACEBOOK_CONNECTED_STATUS = "connected";

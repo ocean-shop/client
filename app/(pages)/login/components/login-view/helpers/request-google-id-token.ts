@@ -39,7 +39,7 @@ export const requestGoogleIdTokenHelper = ({
       if (data?.state !== state) return;
 
       if (data.idToken) {
-        finish({ status: "success", idToken: data.idToken, fullName: null });
+        finish({ status: "success", token: data.idToken });
         return;
       }
 

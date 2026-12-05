@@ -19,7 +19,7 @@ import { useLoginResendCountdown } from "./use-login-resend-countdown";
 import { useLoginSocial } from "./use-login-social";
 
 /**
- * Walks the visitor from the email or phone to the one-time code, or through Google or Apple, and
+ * Walks the visitor from the email or phone to the one-time code, or through Google or Facebook, and
  * on to `redirectTo`.
  */
 export const useLoginView = (redirectTo: string, socialClientIds: LoginSocialClientIds) => {

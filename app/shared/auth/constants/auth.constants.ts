@@ -57,19 +57,18 @@ export const AUTH_EMAIL_LOGIN_MARKER = "@";
 export const AUTH_PHONE_LOGIN_DISABLED_FAILURE: RequestClientOtpResult = { ok: false, status: 400 };
 
 /** Order of the "sign in with" buttons. */
-export const AUTH_SOCIAL_PROVIDERS: readonly SocialAuthProvider[] = ["google", "apple"];
+export const AUTH_SOCIAL_PROVIDERS: readonly SocialAuthProvider[] = ["google", "facebook"];
 
 /**
- * Holds the nonce the provider must sign into the ID token. Keeping it in an httpOnly cookie ties
+ * Holds the nonce Google must sign into the ID token. Keeping it in an httpOnly cookie ties
  * the token to this browser: a token obtained elsewhere carries a different nonce and is rejected.
  */
 export const AUTH_SOCIAL_NONCE_COOKIE = "social_login_nonce";
 /** Time to pick an account in the provider's window before the attempt has to be restarted. */
 export const AUTH_SOCIAL_NONCE_MAX_AGE_SECONDS = 15 * 60;
 
-/** Same bounds as the backend; they only reject junk early. */
-export const AUTH_SOCIAL_ID_TOKEN_MAX_LENGTH = 4096;
-export const AUTH_SOCIAL_FULL_NAME_MAX_LENGTH = 300;
+/** Same bound as the backend for both ID and access tokens; it only rejects junk early. */
+export const AUTH_SOCIAL_TOKEN_MAX_LENGTH = 4096;
 
 export const AUTH_SOCIAL_INVALID_INPUT_FAILURE: AuthSessionActionResult = {
   ok: false,

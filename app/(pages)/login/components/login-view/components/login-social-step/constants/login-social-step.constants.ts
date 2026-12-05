@@ -2,13 +2,13 @@ import type { SocialAuthProvider } from "@/app/shared/auth/types/auth.types";
 
 export const LOGIN_SOCIAL_STEP_TITLES: Record<SocialAuthProvider, string> = {
   google: "Підтвердіть вхід через Google",
-  apple: "Підтвердіть вхід через Apple",
+  facebook: "Підтвердіть вхід через Facebook",
 };
 export const LOGIN_SOCIAL_STEP_DESCRIPTIONS: Record<SocialAuthProvider, string> = {
   google:
     "Ми відкрили вікно Google. Оберіть акаунт і дозвольте доступ до імені та email. Якщо акаунта в Ocean ще немає, ми створимо його автоматично.",
-  apple:
-    "Ми відкрили вікно Apple. Оберіть акаунт і дозвольте доступ до імені та email. Якщо акаунта в Ocean ще немає, ми створимо його автоматично.",
+  facebook:
+    "Ми відкрили вікно Facebook. Оберіть акаунт і дозвольте доступ до імені та email. Якщо акаунта в Ocean ще немає, ми створимо його автоматично.",
 };
 export const LOGIN_SOCIAL_STEP_SIGNING_IN_TITLE = "Входимо…";
 export const LOGIN_SOCIAL_STEP_SIGNING_IN_DESCRIPTION =

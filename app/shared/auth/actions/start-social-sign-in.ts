@@ -8,8 +8,8 @@ import {
 } from "../constants/auth.constants";
 
 /**
- * Starts a Google or Apple sign-in: issues a fresh nonce, keeps it in an httpOnly cookie and hands
- * it to the page to pass to the provider. `signInWithSocialAction` later sends the cookie's copy,
+ * Starts a Google sign-in: issues a fresh nonce, keeps it in an httpOnly cookie and hands it to
+ * the page to pass to Google. `signInWithSocialAction` later sends the cookie's copy,
  * not anything the page reports, so only a token requested from this browser is accepted.
  */
 export const startSocialSignInAction = async (): Promise<string> => {

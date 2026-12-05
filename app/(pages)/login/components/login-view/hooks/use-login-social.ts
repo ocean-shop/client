@@ -9,26 +9,35 @@ import {
   LOGIN_SOCIAL_ERROR_TOAST_TITLE,
   LOGIN_SOCIAL_PROVIDER_ERROR_MESSAGE,
 } from "../constants/login-view.constants";
-import { requestAppleIdTokenHelper } from "../helpers/request-apple-id-token";
+import { initFacebookSdkHelper } from "../helpers/init-facebook-sdk";
+import { requestFacebookAccessTokenHelper } from "../helpers/request-facebook-access-token";
 import { requestGoogleIdTokenHelper } from "../helpers/request-google-id-token";
 import { signInWithSocialHelper } from "../helpers/sign-in-with-social";
 import type { LoginSocialOutcome, UseLoginSocialParams } from "../types/login-view.types";
 
 /**
- * Google and Apple sign-in. The nonce is fetched ahead of time because the provider's popup has to
- * open synchronously inside the click, before any request could finish. It is used up by every
- * sign-in attempt, so a new one is fetched after a failure.
+ * Google and Facebook sign-in. Both providers' popups have to open synchronously inside the click,
+ * so whatever they need is prepared ahead of time: Google's nonce is fetched on mount (and again
+ * after a failed attempt, since each attempt uses it up), and Facebook's SDK is initialised once
+ * its script is ready. Each button stays disabled until its provider is ready.
  */
 export const useLoginSocial = ({ clientIds, onSignedIn }: UseLoginSocialParams) => {
   const providers = AUTH_SOCIAL_PROVIDERS.filter((provider) => clientIds[provider]);
-  const hasProviders = providers.length > 0;
+  const hasGoogle = Boolean(clientIds.google);
   const [nonce, setNonce] = useState<string | null>(null);
+  const [isFacebookReady, setIsFacebookReady] = useState(false);
   const [provider, setProvider] = useState<SocialAuthProvider | null>(null);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const attemptRef = useRef<AbortController | null>(null);
 
+  const readinessByProvider: Record<SocialAuthProvider, boolean> = {
+    google: nonce !== null,
+    facebook: isFacebookReady,
+  };
+  const readyProviders = providers.filter((item) => readinessByProvider[item]);
+
   useEffect(() => {
-    if (!hasProviders) return;
+    if (!hasGoogle) return;
 
     let isCancelled = false;
 
@@ -42,7 +51,7 @@ export const useLoginSocial = ({ clientIds, onSignedIn }: UseLoginSocialParams) 
     return () => {
       isCancelled = true;
     };
-  }, [hasProviders]);
+  }, [hasGoogle]);
 
   const renewNonce = async () => {
     setNonce(null);
@@ -50,8 +59,12 @@ export const useLoginSocial = ({ clientIds, onSignedIn }: UseLoginSocialParams) 
     try {
       setNonce(await startSocialSignInAction());
     } catch {
-      // The buttons stay disabled; reloading the page starts over.
+      // The Google button stays disabled; reloading the page starts over.
     }
+  };
+
+  const handleFacebookSdkReady = () => {
+    if (clientIds.facebook) setIsFacebookReady(initFacebookSdkHelper(clientIds.facebook));
   };
 
   const finishAttempt = async (selected: SocialAuthProvider, outcome: LoginSocialOutcome) => {
@@ -66,11 +79,7 @@ export const useLoginSocial = ({ clientIds, onSignedIn }: UseLoginSocialParams) 
 
     setIsSigningIn(true);
 
-    const isSignedIn = await signInWithSocialHelper({
-      provider: selected,
-      idToken: outcome.idToken,
-      fullName: outcome.fullName,
-    });
+    const isSignedIn = await signInWithSocialHelper({ provider: selected, token: outcome.token });
 
     // On success the spinner stays up until the redirect replaces the page.
     if (isSignedIn) {
@@ -80,13 +89,14 @@ export const useLoginSocial = ({ clientIds, onSignedIn }: UseLoginSocialParams) 
 
     setIsSigningIn(false);
     setProvider(null);
-    await renewNonce();
+
+    if (selected === "google") await renewNonce();
   };
 
   const handleSocialSelect = (selected: SocialAuthProvider) => {
     const clientId = clientIds[selected];
 
-    if (!clientId || !nonce || isSigningIn) return;
+    if (!clientId || !readinessByProvider[selected] || isSigningIn) return;
 
     attemptRef.current?.abort();
     const attempt = new AbortController();
@@ -94,9 +104,9 @@ export const useLoginSocial = ({ clientIds, onSignedIn }: UseLoginSocialParams) 
     setProvider(selected);
 
     const request =
-      selected === "google"
+      selected === "google" && nonce
         ? requestGoogleIdTokenHelper({ clientId, nonce, signal: attempt.signal })
-        : requestAppleIdTokenHelper({ clientId, nonce });
+        : requestFacebookAccessTokenHelper({ signal: attempt.signal });
 
     void request.then((outcome) => {
       if (!attempt.signal.aborted) void finishAttempt(selected, outcome);
@@ -116,9 +126,10 @@ export const useLoginSocial = ({ clientIds, onSignedIn }: UseLoginSocialParams) 
 
   return {
     socialProviders: providers,
-    isSocialReady: nonce !== null,
+    readySocialProviders: readyProviders,
     socialProvider: provider,
     isSocialSigningIn: isSigningIn,
+    handleFacebookSdkReady,
     handleSocialSelect,
     handleSocialRetry,
     handleSocialBack,

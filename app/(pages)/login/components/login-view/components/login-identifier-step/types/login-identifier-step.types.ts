@@ -6,7 +6,8 @@ export type LoginIdentifierStepProps = {
   isRequesting: boolean;
   /** Providers the shop has set up; none hides the "sign in with" block. */
   socialProviders: SocialAuthProvider[];
-  isSocialReady: boolean;
+  /** Providers whose window can open right now; the others show a disabled button. */
+  readySocialProviders: SocialAuthProvider[];
   onChange: (value: string) => void;
   onSubmit: () => void;
   onSocialSelect: (provider: SocialAuthProvider) => void;

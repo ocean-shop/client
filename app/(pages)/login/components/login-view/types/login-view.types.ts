@@ -19,46 +19,42 @@ export type UseLoginSocialParams = {
   onSignedIn: () => void;
 };
 
-/** What a provider's window ended with; `cancelled` means the visitor closed it or said no. */
+/**
+ * What a provider's window ended with; `token` is Google's ID token or Facebook's access token.
+ * `cancelled` means the visitor closed the window or said no.
+ */
 export type LoginSocialOutcome =
-  | { status: "success"; idToken: string; fullName: string | null }
-  | { status: "cancelled" }
-  | { status: "failed" };
+  { status: "success"; token: string } | { status: "cancelled" } | { status: "failed" };
 
-export type LoginSocialRequestParams = {
+export type LoginGoogleRequestParams = {
   clientId: string;
   nonce: string;
-};
-
-export type LoginGoogleRequestParams = LoginSocialRequestParams & {
   /** Aborted when the visitor retries or goes back, so the old attempt stops listening. */
   signal: AbortSignal;
 };
 
-/** The part of Sign in with Apple JS this page uses. */
-export type LoginAppleIdSdk = {
-  auth: {
-    init: (config: {
-      clientId: string;
-      scope: string;
-      redirectURI: string;
-      state: string;
-      nonce: string;
-      usePopup: boolean;
-    }) => void;
-    signIn: () => Promise<LoginAppleSignInResponse>;
-  };
+export type LoginFacebookRequestParams = {
+  /** Aborted when the visitor retries or goes back, so the old attempt is ignored. */
+  signal: AbortSignal;
 };
 
-export type LoginAppleSignInResponse = {
-  authorization?: { id_token?: string };
-  /** Sent on the first sign-in only. */
-  user?: { name?: { firstName?: string; lastName?: string } };
+export type LoginFacebookLoginResponse = {
+  status?: string;
+  authResponse?: { accessToken?: string } | null;
 };
 
-export type LoginAppleWindow = Window & { AppleID?: LoginAppleIdSdk };
+/** The part of the Facebook JS SDK this page uses. */
+export type LoginFacebookSdk = {
+  init: (config: { appId: string; version: string; cookie: boolean; xfbml: boolean }) => void;
+  login: (
+    callback: (response: LoginFacebookLoginResponse) => void,
+    options: { scope: string; auth_type: string }
+  ) => void;
+};
 
-export type LoginGoogleAuthUrlParams = LoginSocialRequestParams & {
+export type LoginFacebookWindow = Window & { FB?: LoginFacebookSdk };
+
+export type LoginGoogleAuthUrlParams = Omit<LoginGoogleRequestParams, "signal"> & {
   /** Echoed back by Google so the form ignores replies meant for an earlier attempt. */
   state: string;
 };

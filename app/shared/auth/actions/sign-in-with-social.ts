@@ -5,36 +5,43 @@ import { API_SHOP_ID } from "@/app/core/api/constants/api.constants";
 import {
   AUTH_CLIENT_API_URL,
   AUTH_SOCIAL_EXPIRED_NONCE_FAILURE,
-  AUTH_SOCIAL_ID_TOKEN_MAX_LENGTH,
   AUTH_SOCIAL_INVALID_INPUT_FAILURE,
   AUTH_SOCIAL_NONCE_COOKIE,
   AUTH_SOCIAL_PROVIDERS,
+  AUTH_SOCIAL_TOKEN_MAX_LENGTH,
 } from "../constants/auth.constants";
-import { normalizeSocialFullNameHelper } from "../helpers/normalize-social-full-name";
 import { startAuthSessionHelper } from "../helpers/start-auth-session";
 import type {
   AuthSessionActionResult,
+  FacebookSignInRequest,
+  GoogleSignInRequest,
   SocialSignInInput,
-  SocialSignInRequest,
 } from "../types/auth.types";
 
 /**
- * Trades a Google or Apple ID token for a session, signing the client up on first use. The nonce
- * comes from the cookie `startSocialSignInAction` set and is used once, so a replayed or foreign
- * token fails the backend's nonce check.
+ * Trades a Google ID token or a Facebook access token for a session, signing the client up on
+ * first use. For Google the nonce comes from the cookie `startSocialSignInAction` set and is used
+ * once, so a replayed or foreign token fails the backend's nonce check. Facebook's token carries no
+ * nonce; the backend checks it was issued to the shop's app instead.
  */
 export const signInWithSocialAction = async (
   input: SocialSignInInput
 ): Promise<AuthSessionActionResult> => {
   const provider = input?.provider;
-  const idToken = typeof input?.idToken === "string" ? input.idToken.trim() : "";
+  const token = typeof input?.token === "string" ? input.token.trim() : "";
 
   if (
     !AUTH_SOCIAL_PROVIDERS.includes(provider) ||
-    !idToken ||
-    idToken.length > AUTH_SOCIAL_ID_TOKEN_MAX_LENGTH
+    !token ||
+    token.length > AUTH_SOCIAL_TOKEN_MAX_LENGTH
   ) {
     return AUTH_SOCIAL_INVALID_INPUT_FAILURE;
+  }
+
+  if (provider === "facebook") {
+    const body: FacebookSignInRequest = { accessToken: token, shopId: API_SHOP_ID };
+
+    return startAuthSessionHelper(`${AUTH_CLIENT_API_URL}/${provider}`, body);
   }
 
   const cookieStore = await cookies();
@@ -44,8 +51,7 @@ export const signInWithSocialAction = async (
 
   if (!nonce) return AUTH_SOCIAL_EXPIRED_NONCE_FAILURE;
 
-  const fullName = provider === "apple" ? normalizeSocialFullNameHelper(input.fullName) : undefined;
-  const body: SocialSignInRequest = { idToken, nonce, shopId: API_SHOP_ID, fullName };
+  const body: GoogleSignInRequest = { idToken: token, nonce, shopId: API_SHOP_ID };
 
   return startAuthSessionHelper(`${AUTH_CLIENT_API_URL}/${provider}`, body);
 };

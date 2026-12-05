@@ -10,7 +10,7 @@ import { readAuthSession } from "./read-auth-session";
 import { readClientIpHelper } from "./read-client-ip";
 
 /**
- * Posts to one of the backend's sign-in routes (`verify-otp`, `google`, `apple`) and keeps the
+ * Posts to one of the backend's sign-in routes (`verify-otp`, `google`, `facebook`) and keeps the
  * returned tokens in httpOnly cookies on the shop's domain. The backend's `refresh_token` cookie
  * never reaches the browser through this server-to-server call, so its value is read from the
  * response and stored again here. Server-only: call it from a server action.

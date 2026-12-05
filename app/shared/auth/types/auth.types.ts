@@ -53,25 +53,30 @@ export type AuthSessionActionResult = ApiActionMessageResult<{ user: AuthUser }>
 
 export type VerifyClientOtpResult = AuthSessionActionResult;
 
-/** Identity providers the backend accepts an ID token from (`POST /user/auth/client/<provider>`). */
-export type SocialAuthProvider = "google" | "apple";
+/** Identity providers the backend signs in with (`POST /user/auth/client/<provider>`). */
+export type SocialAuthProvider = "google" | "facebook";
 
-/** Body of the backend's Google and Apple sign-in routes; only Apple takes `fullName`. */
-export type SocialSignInRequest = {
-  /** ID token (JWT) the provider issued to this storefront. */
+/** Body of the backend's Google sign-in route. */
+export type GoogleSignInRequest = {
+  /** ID token (JWT) Google issued to this storefront. */
   idToken: string;
   /** Must equal the token's `nonce` claim. */
   nonce: string;
   shopId: string;
-  fullName?: string;
+};
+
+/** Body of the backend's Facebook sign-in route; the backend checks the token with Graph API. */
+export type FacebookSignInRequest = {
+  /** User access token Facebook Login gave this storefront. */
+  accessToken: string;
+  shopId: string;
 };
 
 /** The nonce and `shopId` are added on the server; the browser sends only what the provider gave it. */
 export type SocialSignInInput = {
   provider: SocialAuthProvider;
-  idToken: string;
-  /** Apple hands the name to the page on the first sign-in only and never puts it in the token. */
-  fullName?: string | null;
+  /** Google's ID token or Facebook's user access token. */
+  token: string;
 };
 
 export type AuthCookieOptions = {
