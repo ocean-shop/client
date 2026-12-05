@@ -7,14 +7,22 @@ import { useShopFeatures } from "@/app/shared/shop-settings/hooks/use-shop-featu
 import { getLoginIdentifierKindHelper } from "../../../helpers/get-login-identifier-kind";
 import { getLoginIdentifierModeHelper } from "../../../helpers/get-login-identifier-mode";
 import { normalizeLoginIdentifierHelper } from "../../../helpers/normalize-login-identifier";
-import type { LoginIdentifierKind, LoginStep } from "../../../types/login.types";
+import type {
+  LoginIdentifierKind,
+  LoginSocialClientIds,
+  LoginStep,
+} from "../../../types/login.types";
 import { LOGIN_IDENTIFIER_ERRORS } from "../constants/login-view.constants";
 import { requestLoginOtpHelper } from "../helpers/request-login-otp";
 import { useLoginCode } from "./use-login-code";
 import { useLoginResendCountdown } from "./use-login-resend-countdown";
+import { useLoginSocial } from "./use-login-social";
 
-/** Walks the visitor from the email or phone to the one-time code and on to `redirectTo`. */
-export const useLoginView = (redirectTo: string) => {
+/**
+ * Walks the visitor from the email or phone to the one-time code, or through Google or Apple, and
+ * on to `redirectTo`.
+ */
+export const useLoginView = (redirectTo: string, socialClientIds: LoginSocialClientIds) => {
   const router = useRouter();
   const identifierMode = getLoginIdentifierModeHelper(useShopFeatures());
   const [step, setStep] = useState<LoginStep>("identifier");
@@ -23,13 +31,17 @@ export const useLoginView = (redirectTo: string) => {
   const [identifierError, setIdentifierError] = useState<string | null>(null);
   const [isRequesting, setIsRequesting] = useState(false);
   const { secondsLeft, restartCountdown } = useLoginResendCountdown(step === "code");
+
+  const handleSignedIn = () => {
+    favoritesStore.reset();
+    router.replace(redirectTo);
+  };
+
   const { resetCode, ...codeState } = useLoginCode({
     login: identifier,
-    onVerified: () => {
-      favoritesStore.reset();
-      router.replace(redirectTo);
-    },
+    onVerified: handleSignedIn,
   });
+  const socialState = useLoginSocial({ clientIds: socialClientIds, onSignedIn: handleSignedIn });
 
   const requestOtp = async (login: string) => {
     setIsRequesting(true);
@@ -76,6 +88,7 @@ export const useLoginView = (redirectTo: string) => {
 
   return {
     ...codeState,
+    ...socialState,
     step,
     identifier,
     identifierKind,

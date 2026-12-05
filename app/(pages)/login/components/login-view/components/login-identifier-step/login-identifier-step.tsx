@@ -5,6 +5,7 @@ import { Button } from "@/app/ui/button/button";
 import { FormField } from "@/app/ui/form-field/form-field";
 import { Input } from "@/app/ui/input/input";
 import { MaterialIcon } from "@/app/ui/material-icon/material-icon";
+import { LoginSocialButtons } from "./components/login-social-buttons/login-social-buttons";
 import {
   LOGIN_IDENTIFIER_STEP_DEFAULT_ICONS,
   LOGIN_IDENTIFIER_STEP_DESCRIPTIONS,
@@ -24,8 +25,11 @@ export const LoginIdentifierStep = ({
   value,
   error,
   isRequesting,
+  socialProviders,
+  isSocialReady,
   onChange,
   onSubmit,
+  onSocialSelect,
 }: LoginIdentifierStepProps) => {
   const mode = getLoginIdentifierModeHelper(useShopFeatures());
   const kind = getLoginIdentifierKindHelper(value, mode);
@@ -74,6 +78,12 @@ export const LoginIdentifierStep = ({
         {isRequesting ? LOGIN_IDENTIFIER_STEP_SUBMITTING_LABEL : LOGIN_IDENTIFIER_STEP_SUBMIT_LABEL}
         {!isRequesting && <MaterialIcon name="arrow_forward" className="text-[19px] font-normal" />}
       </Button>
+
+      <LoginSocialButtons
+        providers={socialProviders}
+        isReady={isSocialReady}
+        onSelect={onSocialSelect}
+      />
 
       <p className="text-center text-[12.5px] leading-normal text-muted-light">
         {LOGIN_IDENTIFIER_STEP_TERMS}

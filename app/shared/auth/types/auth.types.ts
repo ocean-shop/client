@@ -1,4 +1,4 @@
-import type { ApiActionResult } from "@/app/core/api/types/api.types";
+import type { ApiActionMessageResult, ApiActionResult } from "@/app/core/api/types/api.types";
 
 export type RequestClientOtpRequest = {
   /** Email or Ukrainian phone number in `+380XXXXXXXXX`, `380XXXXXXXXX` or `0XXXXXXXXX` format. */
@@ -49,8 +49,30 @@ export type AuthSessionResponse = Pick<AuthTokens, "accessToken"> & {
 export type AuthSession = { user: AuthUser; tokens: AuthTokens };
 
 /** `message` is the backend's own explanation, e.g. a wrong or expired code. */
-export type VerifyClientOtpResult =
-  { ok: true; user: AuthUser } | { ok: false; status: number; message: string | null };
+export type AuthSessionActionResult = ApiActionMessageResult<{ user: AuthUser }>;
+
+export type VerifyClientOtpResult = AuthSessionActionResult;
+
+/** Identity providers the backend accepts an ID token from (`POST /user/auth/client/<provider>`). */
+export type SocialAuthProvider = "google" | "apple";
+
+/** Body of the backend's Google and Apple sign-in routes; only Apple takes `fullName`. */
+export type SocialSignInRequest = {
+  /** ID token (JWT) the provider issued to this storefront. */
+  idToken: string;
+  /** Must equal the token's `nonce` claim. */
+  nonce: string;
+  shopId: string;
+  fullName?: string;
+};
+
+/** The nonce and `shopId` are added on the server; the browser sends only what the provider gave it. */
+export type SocialSignInInput = {
+  provider: SocialAuthProvider;
+  idToken: string;
+  /** Apple hands the name to the page on the first sign-in only and never puts it in the token. */
+  fullName?: string | null;
+};
 
 export type AuthCookieOptions = {
   httpOnly: boolean;

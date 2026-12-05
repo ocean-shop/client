@@ -10,3 +10,11 @@ export const LOGIN_EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const LOGIN_PHONE_PATTERN = /^(?:\+?38)?0\d{9}$/;
 export const LOGIN_PHONE_SEPARATORS_PATTERN = /[\s()-]/g;
 export const LOGIN_NON_DIGIT_PATTERN = /\D/g;
+
+/** Page Google sends its popup back to; it relays the ID token over `LOGIN_GOOGLE_CHANNEL_NAME`. */
+export const LOGIN_GOOGLE_CALLBACK_PATH = "/login/google";
+/**
+ * A same-origin `BroadcastChannel`, not `window.opener`: Google's pages may cut the opener link
+ * (Cross-Origin-Opener-Policy), while the channel keeps working whatever the popup went through.
+ */
+export const LOGIN_GOOGLE_CHANNEL_NAME = "ocean-google-sign-in";
