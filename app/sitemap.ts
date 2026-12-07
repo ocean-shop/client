@@ -5,6 +5,7 @@ import {
   INFO_DELIVERY_PATH,
   INFO_FAQ_PATH,
   INFO_LOYALTY_PATH,
+  INFO_PRIVACY_PATH,
   INFO_RETURNS_PATH,
   INFO_TERMS_PATH,
 } from "./(pages)/(info)/constants/info.constants";
@@ -21,6 +22,7 @@ const INFO_PATHS = [
   INFO_ABOUT_PATH,
   INFO_CONTACTS_PATH,
   INFO_TERMS_PATH,
+  INFO_PRIVACY_PATH,
 ];
 
 const toUrl = (path: string) => new URL(path, SITE_URL).toString();
