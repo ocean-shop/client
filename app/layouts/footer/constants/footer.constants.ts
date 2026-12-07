@@ -20,6 +20,7 @@ export const FOOTER_LINK_COLUMNS: FooterLinkColumn[] = [
       { label: "Про Ocean", href: "/about" },
       { label: "Контакти", href: "/contacts" },
       { label: "Публічна оферта", href: "/terms" },
+      { label: "Політика конфіденційності", href: "/privacy" },
     ],
   },
 ];

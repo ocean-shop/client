@@ -12,6 +12,7 @@ export const INFO_FAQ_PATH = "/faq";
 export const INFO_ABOUT_PATH = "/about";
 export const INFO_CONTACTS_PATH = "/contacts";
 export const INFO_TERMS_PATH = "/terms";
+export const INFO_PRIVACY_PATH = "/privacy";
 
 export const INFO_MENU_GROUPS: InfoMenuGroup[] = [
   {
@@ -41,6 +42,12 @@ export const INFO_MENU_GROUPS: InfoMenuGroup[] = [
       { href: INFO_ABOUT_PATH, icon: "info", label: "Про Ocean", shortLabel: "Про нас" },
       { href: INFO_CONTACTS_PATH, icon: "call", label: "Контакти", shortLabel: "Контакти" },
       { href: INFO_TERMS_PATH, icon: "gavel", label: "Публічна оферта", shortLabel: "Оферта" },
+      {
+        href: INFO_PRIVACY_PATH,
+        icon: "verified_user",
+        label: "Політика конфіденційності",
+        shortLabel: "Конфіденційність",
+      },
     ],
   },
 ];

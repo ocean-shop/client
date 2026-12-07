@@ -20,6 +20,10 @@
   --error: #e5484d;
   --error-dark: #b42318;
   --error-border: #f6d0ce;
+  /* Facebook brand blue for the "Continue with Facebook" button; not part of the shop scheme. */
+  --facebook: #0866ff;
+  --facebook-dark: #1464d8;
+  --on-facebook: #ffffff;
   --page-width: 1600px;
   --mobile-header-height: 144px;
 }
@@ -44,6 +48,9 @@
   --color-error: var(--error);
   --color-error-dark: var(--error-dark);
   --color-error-border: var(--error-border);
+  --color-facebook: var(--facebook);
+  --color-facebook-dark: var(--facebook-dark);
+  --color-on-facebook: var(--on-facebook);
   --container-page: var(--page-width);
   --font-sans: var(--font-inter);
   --font-heading: var(--font-unbounded);

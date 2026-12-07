@@ -1,9 +1,9 @@
-import type { TermsSection } from "../types/terms.types";
+import type { InfoDocumentSection } from "../../types/info.types";
 
 export const TERMS_TITLE = "Публічна оферта";
 export const TERMS_EDITION = "Редакція від 1 вересня 2026";
 
-export const TERMS_SECTIONS: TermsSection[] = [
+export const TERMS_SECTIONS: InfoDocumentSection[] = [
   {
     id: "general",
     title: "1. Загальні положення",
@@ -37,7 +37,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
   {
     id: "personal-data",
     title: "7. Персональні дані",
-    text: "Продавець обробляє персональні дані Покупця відповідно до Закону України «Про захист персональних даних» виключно для виконання замовлення та надання сервісу.",
+    text: "Оформлюючи замовлення, Покупець надає згоду на обробку своїх персональних даних. Склад даних, мета, строки зберігання та права Покупця визначені в «Політиці конфіденційності», яка є невід’ємною частиною цього Договору.",
   },
   {
     id: "seller",

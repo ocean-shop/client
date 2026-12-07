@@ -20,8 +20,7 @@ export const NAV_DRAWER_GROUPS: NavDrawerGroup[] = [
       { label: "Про Ocean", href: "/about" },
       { label: "Контакти", href: "/contacts" },
       { label: "Публічна оферта", href: "/terms" },
-      // No standalone policy yet; the offer's personal-data section covers it.
-      { label: "Політика конфіденційності", href: "/terms#personal-data" },
+      { label: "Політика конфіденційності", href: "/privacy" },
     ],
   },
 ];

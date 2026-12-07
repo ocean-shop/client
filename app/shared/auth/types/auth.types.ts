@@ -1,4 +1,4 @@
-import type { ApiActionResult } from "@/app/core/api/types/api.types";
+import type { ApiActionMessageResult, ApiActionResult } from "@/app/core/api/types/api.types";
 
 export type RequestClientOtpRequest = {
   /** Email or Ukrainian phone number in `+380XXXXXXXXX`, `380XXXXXXXXX` or `0XXXXXXXXX` format. */
@@ -49,8 +49,35 @@ export type AuthSessionResponse = Pick<AuthTokens, "accessToken"> & {
 export type AuthSession = { user: AuthUser; tokens: AuthTokens };
 
 /** `message` is the backend's own explanation, e.g. a wrong or expired code. */
-export type VerifyClientOtpResult =
-  { ok: true; user: AuthUser } | { ok: false; status: number; message: string | null };
+export type AuthSessionActionResult = ApiActionMessageResult<{ user: AuthUser }>;
+
+export type VerifyClientOtpResult = AuthSessionActionResult;
+
+/** Identity providers the backend signs in with (`POST /user/auth/client/<provider>`). */
+export type SocialAuthProvider = "google" | "facebook";
+
+/** Body of the backend's Google sign-in route. */
+export type GoogleSignInRequest = {
+  /** ID token (JWT) Google issued to this storefront. */
+  idToken: string;
+  /** Must equal the token's `nonce` claim. */
+  nonce: string;
+  shopId: string;
+};
+
+/** Body of the backend's Facebook sign-in route; the backend checks the token with Graph API. */
+export type FacebookSignInRequest = {
+  /** User access token Facebook Login gave this storefront. */
+  accessToken: string;
+  shopId: string;
+};
+
+/** The nonce and `shopId` are added on the server; the browser sends only what the provider gave it. */
+export type SocialSignInInput = {
+  provider: SocialAuthProvider;
+  /** Google's ID token or Facebook's user access token. */
+  token: string;
+};
 
 export type AuthCookieOptions = {
   httpOnly: boolean;
