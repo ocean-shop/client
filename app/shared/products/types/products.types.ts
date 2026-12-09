@@ -40,6 +40,81 @@ export type ProductVariation = {
   images: ProductImage[];
 };
 
+/** Icon keys the AI landing may use; the storefront maps them to its own icon set. */
+export type ProductAiLandingIcon =
+  | "check"
+  | "star"
+  | "shield"
+  | "truck"
+  | "gift"
+  | "heart"
+  | "leaf"
+  | "sparkles"
+  | "clock"
+  | "award"
+  | "zap"
+  | "droplet"
+  | "sun"
+  | "snowflake"
+  | "package"
+  | "ruler"
+  | "thumbs-up"
+  | "wave";
+
+export type ProductAiLandingImagePosition = "left" | "right";
+
+/** `imageIndex` points into the product's own `images`; null when the section has no photo. */
+export type ProductAiLandingHeroSection = {
+  type: "hero";
+  title: string;
+  subtitle: string;
+  imageIndex: number | null;
+  /** A 1-3 word call to action, possibly empty; the API sends no link for it. */
+  ctaLabel: string;
+};
+
+export type ProductAiLandingFeaturesSection = {
+  type: "features";
+  title: string;
+  items: { icon: ProductAiLandingIcon; title: string; text: string }[];
+};
+
+export type ProductAiLandingHighlightSection = {
+  type: "highlight";
+  title: string;
+  text: string;
+  imageIndex: number | null;
+  imagePosition: ProductAiLandingImagePosition;
+};
+
+export type ProductAiLandingSpecsSection = {
+  type: "specs";
+  title: string;
+  rows: { label: string; value: string }[];
+};
+
+export type ProductAiLandingFaqSection = {
+  type: "faq";
+  title: string;
+  items: { question: string; answer: string }[];
+};
+
+export type ProductAiLandingSection =
+  | ProductAiLandingHeroSection
+  | ProductAiLandingFeaturesSection
+  | ProductAiLandingHighlightSection
+  | ProductAiLandingSpecsSection
+  | ProductAiLandingFaqSection;
+
+/** AI-written plain-text sections for the product page; `version` lets the format evolve. */
+export type ProductAiLanding = {
+  content: {
+    version: number;
+    sections: ProductAiLandingSection[];
+  };
+  generatedAt: string;
+};
+
 /** A single product as returned by the product endpoint, with its relations loaded. */
 export type ProductDetails = Product &
   SeoFields & {
@@ -47,6 +122,11 @@ export type ProductDetails = Product &
     available: boolean;
     tags: ProductTag[];
     variations: ProductVariation[];
+    /**
+     * Null when the shop has not switched the landing on for this product or it is not
+     * generated yet. Optional: responses cached before the API started sending it lack it.
+     */
+    aiLanding?: ProductAiLanding | null;
   };
 
 /**

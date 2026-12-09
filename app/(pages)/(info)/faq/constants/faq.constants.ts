@@ -1,10 +1,10 @@
-import type { FaqEntry } from "../components/faq-list/types/faq-list.types";
+import type { FaqAccordionEntry } from "@/app/ui/faq-accordion/types/faq-accordion.types";
 
 export const FAQ_TITLE = "Часті запитання";
 export const FAQ_LEAD =
   "Не знайшли відповідь? Напишіть нам у Telegram @ocean_shop_ua або зателефонуйте 0 800 300 500.";
 
-export const FAQ_ITEMS: FaqEntry[] = [
+export const FAQ_ITEMS: FaqAccordionEntry[] = [
   {
     question: "Коли ви відправите моє замовлення?",
     answer:
