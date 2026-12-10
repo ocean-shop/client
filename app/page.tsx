@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { SEO_DEFAULT_OPEN_GRAPH } from "./shared/seo/constants/seo.constants";
 import { Hero } from "./components/hero/hero";
 import { HomeAbout } from "./components/home-about/home-about";
-import { HomeLoyalty } from "./components/home-loyalty/home-loyalty";
 import { PopularGrid } from "./components/popular-grid/popular-grid";
 
 // Title and description stay the root layout defaults; only the address needs pinning here.
@@ -21,7 +20,6 @@ const Home = () => {
         <PopularGrid />
       </Suspense>
       <HomeAbout />
-      <HomeLoyalty />
     </div>
   );
 };

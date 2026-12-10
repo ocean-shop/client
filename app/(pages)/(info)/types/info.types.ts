@@ -8,8 +8,6 @@ export type InfoMenuItem = {
 
 export type InfoMenuGroup = {
   title: string;
-  /** Where the group's breadcrumb step leads: its first page. */
-  href: string;
   items: InfoMenuItem[];
 };
 
@@ -19,9 +17,4 @@ export type InfoDocumentSection = {
   id: string;
   title: string;
   text: string;
-};
-
-export type InfoMenuEntry = {
-  group: InfoMenuGroup;
-  item: InfoMenuItem;
 };

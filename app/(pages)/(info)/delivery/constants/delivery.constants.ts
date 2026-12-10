@@ -7,6 +7,15 @@ export const DELIVERY_LEAD =
 
 export const DELIVERY_METHODS_TITLE = "Способи доставки";
 
+/** Listed only while the shop has Ukrposhta delivery on. */
+export const DELIVERY_UKRPOSHTA_METHOD: InfoFeatureItem = {
+  icon: "local_post_office",
+  title: "Укрпошта",
+  text: "Відділення у кожному населеному пункті, зокрема в селах.",
+  value: "50 ₴",
+  caption: "2–5 днів",
+};
+
 export const DELIVERY_METHODS: InfoFeatureItem[] = [
   {
     icon: "store",
@@ -29,13 +38,7 @@ export const DELIVERY_METHODS: InfoFeatureItem[] = [
     value: "120 ₴",
     caption: "1–2 дні",
   },
-  {
-    icon: "local_post_office",
-    title: "Укрпошта",
-    text: "Відділення у кожному населеному пункті, зокрема в селах.",
-    value: "50 ₴",
-    caption: "2–5 днів",
-  },
+  DELIVERY_UKRPOSHTA_METHOD,
   {
     icon: "storefront",
     title: "Самовивіз з шоуруму",

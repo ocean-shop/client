@@ -10,7 +10,6 @@ export const FOOTER_LINK_COLUMNS: FooterLinkColumn[] = [
     links: [
       { label: "Доставка та оплата", href: "/delivery" },
       { label: "Повернення товару", href: "/returns" },
-      { label: "Програма лояльності", href: "/loyalty" },
       { label: "FAQ", href: "/faq" },
     ],
   },

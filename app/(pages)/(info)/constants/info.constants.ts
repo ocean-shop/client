@@ -17,7 +17,6 @@ export const INFO_PRIVACY_PATH = "/privacy";
 export const INFO_MENU_GROUPS: InfoMenuGroup[] = [
   {
     title: "Покупцям",
-    href: INFO_DELIVERY_PATH,
     items: [
       {
         href: INFO_DELIVERY_PATH,
@@ -31,13 +30,11 @@ export const INFO_MENU_GROUPS: InfoMenuGroup[] = [
         label: "Повернення товару",
         shortLabel: "Повернення",
       },
-      { href: INFO_LOYALTY_PATH, icon: "loyalty", label: "Ocean Club", shortLabel: "Ocean Club" },
       { href: INFO_FAQ_PATH, icon: "help", label: "Часті запитання", shortLabel: "FAQ" },
     ],
   },
   {
     title: "Компанія",
-    href: INFO_ABOUT_PATH,
     items: [
       { href: INFO_ABOUT_PATH, icon: "info", label: "Про Ocean", shortLabel: "Про нас" },
       { href: INFO_CONTACTS_PATH, icon: "call", label: "Контакти", shortLabel: "Контакти" },

@@ -8,12 +8,12 @@ import { INFO_DELIVERY_PATH } from "../constants/info.constants";
 import { DeliveryPayments } from "./components/delivery-payments/delivery-payments";
 import {
   DELIVERY_LEAD,
-  DELIVERY_METHODS,
   DELIVERY_METHODS_TITLE,
   DELIVERY_NOTE,
   DELIVERY_PAYMENTS_TITLE,
   DELIVERY_TITLE,
 } from "./constants/delivery.constants";
+import { getDeliveryMethodsHelper } from "./helpers/get-delivery-methods";
 import { getDeliveryPaymentMethodsHelper } from "./helpers/get-delivery-payment-methods";
 
 export const metadata = buildInfoMetadataHelper(INFO_DELIVERY_PATH, DELIVERY_TITLE, DELIVERY_LEAD);
@@ -26,7 +26,7 @@ const DeliveryPage = async () => {
       <InfoPageHeader title={DELIVERY_TITLE} lead={DELIVERY_LEAD} />
 
       <InfoCard title={DELIVERY_METHODS_TITLE}>
-        <InfoFeatureList items={DELIVERY_METHODS} />
+        <InfoFeatureList items={getDeliveryMethodsHelper(features)} />
       </InfoCard>
 
       <InfoCard title={DELIVERY_PAYMENTS_TITLE}>
