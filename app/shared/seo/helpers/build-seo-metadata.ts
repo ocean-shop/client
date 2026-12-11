@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import {
-  SEO_DEFAULT_OPEN_GRAPH,
   SEO_NO_INDEX_METADATA,
   SEO_OG_IMAGE_PATH,
-  SEO_TITLE_SUFFIX,
+  SEO_TITLE_SEPARATOR,
 } from "../constants/seo.constants";
 import type { SeoMetadataInput } from "../types/seo.types";
+import { buildSeoDefaultOpenGraphHelper } from "./build-seo-default-open-graph";
 import { truncateSeoDescriptionHelper } from "./truncate-seo-description";
 
 /**
@@ -13,6 +13,7 @@ import { truncateSeoDescriptionHelper } from "./truncate-seo-description";
  * URLs are resolved against `metadataBase`, set once in the root layout.
  */
 export const buildSeoMetadataHelper = ({
+  site,
   title,
   description,
   path,
@@ -22,7 +23,8 @@ export const buildSeoMetadataHelper = ({
   canonicalUrl,
   noIndex,
 }: SeoMetadataInput): Metadata => {
-  const resolvedTitle = `${metaTitle || title}${SEO_TITLE_SUFFIX}`;
+  const resolvedTitle = `${metaTitle || title}${SEO_TITLE_SEPARATOR}${site.siteName}`;
+  const defaultOpenGraph = buildSeoDefaultOpenGraphHelper(site);
   const resolvedDescription =
     metaDescription || (description ? truncateSeoDescriptionHelper(description) : undefined);
   const canonical = canonicalUrl || path;
@@ -36,11 +38,11 @@ export const buildSeoMetadataHelper = ({
     alternates: { canonical },
     robots: noIndex ? SEO_NO_INDEX_METADATA.robots : undefined,
     openGraph: {
-      ...SEO_DEFAULT_OPEN_GRAPH,
+      ...defaultOpenGraph,
       title: resolvedTitle,
       description: resolvedDescription,
       url: canonical,
-      images: hasOwnImages ? images : SEO_DEFAULT_OPEN_GRAPH.images,
+      images: hasOwnImages ? images : defaultOpenGraph.images,
     },
     twitter: {
       card: hasOwnImages ? "summary_large_image" : "summary",

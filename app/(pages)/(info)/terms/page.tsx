@@ -1,26 +1,36 @@
+import { getPageContent } from "@/app/shared/page-content/api/get-page-content";
+import { PAGE_CONTENT_KEY } from "@/app/shared/page-content/constants/page-content.constants";
 import { InfoDocumentPrintButton } from "../components/info-document-print-button/info-document-print-button";
 import { InfoDocumentSections } from "../components/info-document-sections/info-document-sections";
 import { InfoPageHeader } from "../components/info-page-header/info-page-header";
 import { INFO_TERMS_PATH } from "../constants/info.constants";
 import { buildInfoMetadataHelper } from "../helpers/build-info-metadata";
-import { TERMS_EDITION, TERMS_SECTIONS, TERMS_TITLE } from "./constants/terms.constants";
+import { parseTermsContentHelper } from "./helpers/parse-terms-content";
 
-export const metadata = buildInfoMetadataHelper(INFO_TERMS_PATH, TERMS_TITLE);
+export const generateMetadata = async () => {
+  const { title } = await getPageContent(PAGE_CONTENT_KEY.terms, parseTermsContentHelper);
 
-const TermsPage = () => {
+  return buildInfoMetadataHelper(INFO_TERMS_PATH, title);
+};
+
+const TermsPage = async () => {
+  const { title, edition, sections } = await getPageContent(
+    PAGE_CONTENT_KEY.terms,
+    parseTermsContentHelper
+  );
+
   return (
     <>
       <InfoPageHeader
-        title={TERMS_TITLE}
+        title={title}
         meta={
           <>
-            {TERMS_EDITION} ·{" "}
-            <InfoDocumentPrintButton sections={TERMS_SECTIONS} documentTitle={TERMS_TITLE} />
+            {edition} · <InfoDocumentPrintButton sections={sections} documentTitle={title} />
           </>
         }
       />
 
-      <InfoDocumentSections sections={TERMS_SECTIONS} />
+      <InfoDocumentSections sections={sections} />
     </>
   );
 };

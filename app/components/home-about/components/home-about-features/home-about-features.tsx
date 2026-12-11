@@ -1,9 +1,9 @@
-import { HOME_ABOUT_FEATURES } from "./constants/home-about-features.constants";
+import type { HomeAboutFeaturesProps } from "./types/home-about-features.types";
 
-export const HomeAboutFeatures = () => {
+export const HomeAboutFeatures = ({ features }: HomeAboutFeaturesProps) => {
   return (
     <ul className="flex flex-col gap-2.5 lg:grid lg:grid-cols-3 lg:gap-3.5">
-      {HOME_ABOUT_FEATURES.map((feature) => (
+      {features.map((feature) => (
         <li
           key={feature.title}
           className="flex gap-3 rounded-[14px] bg-background p-3.5 lg:gap-4 lg:rounded-2xl lg:bg-surface-soft lg:p-5"

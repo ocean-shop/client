@@ -20,3 +20,10 @@ export type FooterSupportInfo = {
   email: string;
   hours: string;
 };
+
+/** The editable part of the footer, from the shop-wide `site` copy. */
+export type FooterContent = {
+  description: string;
+  copyright: string;
+  support: FooterSupportInfo;
+};

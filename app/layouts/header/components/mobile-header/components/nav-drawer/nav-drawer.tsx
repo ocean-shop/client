@@ -7,7 +7,7 @@ import { NavDrawerSupport } from "./components/nav-drawer-support/nav-drawer-sup
 import { NAV_DRAWER_CLOSE_LABEL, NAV_DRAWER_GROUPS } from "./constants/nav-drawer.constants";
 import type { NavDrawerProps } from "./types/nav-drawer.types";
 
-export const NavDrawer = ({ isOpen, onClose }: NavDrawerProps) => {
+export const NavDrawer = ({ isOpen, onClose, support }: NavDrawerProps) => {
   return (
     <>
       <div
@@ -63,7 +63,7 @@ export const NavDrawer = ({ isOpen, onClose }: NavDrawerProps) => {
             </div>
           ))}
 
-          <NavDrawerSupport />
+          <NavDrawerSupport support={support} />
         </div>
       </div>
     </>

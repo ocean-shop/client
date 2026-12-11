@@ -5,6 +5,7 @@ import { findCatalogCategoryBySlugHelper } from "@/app/shared/catalog-categories
 import { getCatalogFiltersByCategory } from "@/app/shared/products/api/get-catalog-filters-by-category";
 import { getCatalogProductsByCategory } from "@/app/shared/products/api/get-catalog-products-by-category";
 import { parseCatalogProductsQueryHelper } from "@/app/shared/products/helpers/parse-catalog-products-query";
+import { getSiteSeo } from "@/app/shared/seo/api/get-site-seo";
 import { CatalogFilters } from "../components/catalog-filters/catalog-filters";
 import { mapCatalogFiltersToGroupsHelper } from "../components/catalog-filters/helpers/map-catalog-filters-to-groups";
 import { CatalogBody } from "../components/catalog-body/catalog-body";
@@ -18,10 +19,14 @@ import {
 export const generateMetadata = async ({
   params,
 }: PageProps<"/catalog/[categoryName]">): Promise<Metadata> => {
-  const { categoryName } = await params;
-  const category = findCatalogCategoryBySlugHelper(await getCatalogCategories(), categoryName);
+  const [{ categoryName }, categories, site] = await Promise.all([
+    params,
+    getCatalogCategories(),
+    getSiteSeo(),
+  ]);
+  const category = findCatalogCategoryBySlugHelper(categories, categoryName);
 
-  return category ? buildCatalogCategoryMetadataHelper(category) : {};
+  return category ? buildCatalogCategoryMetadataHelper(category, site) : {};
 };
 
 const CatalogPage = async ({ params, searchParams }: PageProps<"/catalog/[categoryName]">) => {

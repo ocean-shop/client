@@ -1,6 +1,5 @@
 import { PRODUCT_BUY_BOX_ID } from "../../../../constants/product.constants";
 import { ProductCartActions } from "./components/product-cart-actions/product-cart-actions";
-import { ProductDelivery } from "./components/product-delivery/product-delivery";
 import { ProductDescription } from "./components/product-description/product-description";
 import { ProductHeading } from "./components/product-heading/product-heading";
 import { ProductPrice } from "./components/product-price/product-price";
@@ -17,6 +16,7 @@ export const ProductInfo = ({
   breadcrumbItems,
   reviews,
   onSelectVariation,
+  perks,
 }: ProductInfoProps) => {
   return (
     <div className="flex flex-col gap-5 lg:gap-[22px]">
@@ -37,7 +37,7 @@ export const ProductInfo = ({
         <ProductCartActions product={product} offer={offer} />
       </div>
 
-      <ProductDelivery />
+      {perks}
 
       {product.description && <ProductDescription description={product.description} />}
 

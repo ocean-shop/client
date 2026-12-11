@@ -8,8 +8,6 @@ export type InfoMenuItem = {
 
 export type InfoMenuGroup = {
   title: string;
-  /** Where the group's breadcrumb step leads: its first page. */
-  href: string;
   items: InfoMenuItem[];
 };
 
@@ -21,7 +19,16 @@ export type InfoDocumentSection = {
   text: string;
 };
 
-export type InfoMenuEntry = {
-  group: InfoMenuGroup;
-  item: InfoMenuItem;
+/** Editable copy of a legal document page. */
+export type InfoDocumentContent = {
+  title: string;
+  edition: string;
+  sections: InfoDocumentSection[];
+};
+
+/** `{ icon, title, text }` card of the editable copy: values, payment methods. */
+export type InfoIconCard = {
+  icon: string;
+  title: string;
+  text: string;
 };

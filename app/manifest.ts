@@ -1,15 +1,18 @@
 import type { MetadataRoute } from "next";
-import { SITE_DESCRIPTION, SITE_NAME } from "./shared/seo/constants/seo.constants";
+import { getSiteSeo } from "./shared/seo/api/get-site-seo";
 import { getShopSettings } from "./shared/shop-settings/api/get-shop-settings";
 
 // The manifest cannot read CSS variables, so it takes the shop's colors straight from the settings.
 const manifest = async (): Promise<MetadataRoute.Manifest> => {
-  const { colorScheme } = await getShopSettings();
+  const [{ colorScheme }, { siteName, description }] = await Promise.all([
+    getShopSettings(),
+    getSiteSeo(),
+  ]);
 
   return {
-    name: SITE_NAME,
-    short_name: SITE_NAME,
-    description: SITE_DESCRIPTION,
+    name: siteName,
+    short_name: siteName,
+    description,
     lang: "uk",
     start_url: "/",
     display: "standalone",

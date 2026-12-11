@@ -3,3 +3,7 @@ export type HomeAboutFeature = {
   title: string;
   text: string;
 };
+
+export type HomeAboutFeaturesProps = {
+  features: HomeAboutFeature[];
+};

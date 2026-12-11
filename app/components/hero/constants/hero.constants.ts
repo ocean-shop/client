@@ -1,7 +1,17 @@
 export const HERO_EYEBROW_LABEL = "Сезонний сейл";
 
-export const HERO_COUNTDOWN = "12:04:33";
-
 export const HERO_PROMO_CODE = "OCEAN2025";
 
 export const HERO_IMAGE_ALT = "Сезонна колекція Ocean";
+
+/** "Сезонний сейл · до 31 грудня": the end date is rendered on the server, so no countdown JS. */
+export const HERO_SALE_ENDS_PREFIX = "до";
+
+export const HERO_SALE_ENDS_SEPARATOR = " · ";
+
+/** Sale end dates are set for Ukraine, wherever the server runs. */
+export const HERO_SALE_ENDS_FORMAT = new Intl.DateTimeFormat("uk-UA", {
+  day: "numeric",
+  month: "long",
+  timeZone: "Europe/Kyiv",
+});

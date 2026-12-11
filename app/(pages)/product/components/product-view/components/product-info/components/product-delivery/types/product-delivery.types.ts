@@ -3,3 +3,7 @@ export type ProductDeliveryCard = {
   title: string;
   note: string;
 };
+
+export type ProductDeliveryProps = {
+  cards: ProductDeliveryCard[];
+};

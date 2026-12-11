@@ -9,7 +9,6 @@ export const NAV_DRAWER_GROUPS: NavDrawerGroup[] = [
     items: [
       { label: "Доставка та оплата", href: "/delivery" },
       { label: "Повернення товару", href: "/returns" },
-      { label: "Програма лояльності", href: "/loyalty" },
       { label: "Часті запитання (FAQ)", href: "/faq" },
       { label: "Відстеження замовлення", href: CABINET_ORDERS_PATH },
     ],
