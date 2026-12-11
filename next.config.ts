@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import {
+  REMOTE_IMAGE_HOSTS,
+  REMOTE_IMAGE_PROTOCOL,
+} from "./app/core/images/constants/remote-image-hosts.constants";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -8,16 +12,11 @@ const nextConfig: NextConfig = {
     inlineCss: true,
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-      },
-    ],
+    // Explicit hosts only, no wildcards; editable hero images are checked against the same list.
+    remotePatterns: REMOTE_IMAGE_HOSTS.map((hostname) => ({
+      protocol: REMOTE_IMAGE_PROTOCOL,
+      hostname,
+    })),
   },
 };
 

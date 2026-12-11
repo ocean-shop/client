@@ -50,3 +50,6 @@ export const INFO_MENU_GROUPS: InfoMenuGroup[] = [
 ];
 
 export const INFO_MENU_ITEMS: InfoMenuItem[] = INFO_MENU_GROUPS.flatMap((group) => group.items);
+
+/** Anchor of a legal document section, as the backend validates it. */
+export const INFO_DOCUMENT_SECTION_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

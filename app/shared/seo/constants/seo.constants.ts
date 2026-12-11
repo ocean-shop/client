@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 
+/** Fallback for the editable `site` copy (`siteName`), used while the API is unavailable. */
 export const SITE_NAME = "Ocean Shop";
 
 /** Resolves canonical and Open Graph URLs; falls back to the dev server so builds never fail on it. */
 export const SITE_URL = process.env.SITE_URL ?? "http://localhost:3002";
 
+/** Fallback for the editable `site` copy (`seoDescription`). */
 export const SITE_DESCRIPTION =
   "Ocean Shop — інтернет-магазин смартфонів, планшетів, ноутбуків та аксесуарів з доставкою по Україні.";
 
-export const SEO_TITLE_SUFFIX = ` | ${SITE_NAME}`;
+/** Between a page title and the site name: "FAQ | Ocean Shop". */
+export const SEO_TITLE_SEPARATOR = " | ";
 
-/** Applied by the root layout to every plain-string title a page sets. */
-export const SEO_TITLE_TEMPLATE = `%s${SEO_TITLE_SUFFIX}`;
+/** Placeholder Next replaces with a page's own title in the root layout's title template. */
+export const SEO_TITLE_TEMPLATE_PLACEHOLDER = "%s";
 
 export const SEO_LOCALE = "uk_UA";
 
@@ -29,22 +32,9 @@ export const SEO_OG_IMAGE_PATH = "/og-image";
 /** Square, so messengers show it as a logo thumbnail rather than a wide banner. */
 export const SEO_OG_IMAGE_SIZE = { width: 512, height: 512 };
 
-export const SEO_OG_IMAGE = {
-  url: SEO_OG_IMAGE_PATH,
-  ...SEO_OG_IMAGE_SIZE,
-  type: "image/png",
-  alt: SITE_NAME,
-};
+export const SEO_OG_IMAGE_TYPE = "image/png";
 
-/** The site-wide card; a page setting `openGraph` replaces it whole, so the home page spreads it. */
-export const SEO_DEFAULT_OPEN_GRAPH = {
-  type: "website",
-  siteName: SITE_NAME,
-  locale: SEO_LOCALE,
-  title: SEO_SHARE_TITLE,
-  description: SITE_DESCRIPTION,
-  images: [SEO_OG_IMAGE],
-} satisfies Metadata["openGraph"];
+export const SEO_OG_TYPE = "website";
 
 /** For pages behind a login or tied to one visitor: kept out of the index, links still followed. */
 export const SEO_NO_INDEX_METADATA: Metadata = {

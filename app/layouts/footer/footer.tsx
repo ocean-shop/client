@@ -1,22 +1,24 @@
 import Link from "next/link";
 import { HEADER_BRAND_NAME } from "@/app/layouts/header/constants/header.constants";
-import {
-  FOOTER_BRAND_DESCRIPTION,
-  FOOTER_COPYRIGHT,
-  FOOTER_LINK_COLUMNS,
-  FOOTER_PAYMENT_METHODS_LABELS,
-  FOOTER_SUPPORT,
-} from "./constants/footer.constants";
+import { getPageContent } from "@/app/shared/page-content/api/get-page-content";
+import { PAGE_CONTENT_KEY } from "@/app/shared/page-content/constants/page-content.constants";
+import { FOOTER_LINK_COLUMNS, FOOTER_PAYMENT_METHODS_LABELS } from "./constants/footer.constants";
+import { parseFooterContentHelper } from "./helpers/parse-footer-content";
 import type { FooterProps } from "./types/footer.types";
 
-export const Footer = ({ features }: FooterProps) => {
+export const Footer = async ({ features }: FooterProps) => {
+  const { description, copyright, support } = await getPageContent(
+    PAGE_CONTENT_KEY.site,
+    parseFooterContentHelper
+  );
+
   return (
     <footer className="hidden lg:block border-t border-footer-border bg-footer">
       <div className="mx-auto grid max-w-page grid-cols-[1.6fr_1fr_1fr_1fr] gap-10 px-10 py-11">
         <div className="flex flex-col gap-2.5">
           <span className="font-heading text-lg font-semibold">{HEADER_BRAND_NAME}</span>
           <p className="max-w-[300px] text-pretty text-[13.5px] leading-[1.6] text-muted">
-            {FOOTER_BRAND_DESCRIPTION}
+            {description}
           </p>
         </div>
 
@@ -36,16 +38,16 @@ export const Footer = ({ features }: FooterProps) => {
         ))}
 
         <div className="flex flex-col gap-[9px] text-[13.5px] text-muted">
-          <h3 className="pb-0.5 font-semibold text-foreground">{FOOTER_SUPPORT.title}</h3>
-          <span className="text-[15px] font-semibold text-foreground">{FOOTER_SUPPORT.phone}</span>
-          <span>{FOOTER_SUPPORT.email}</span>
-          <span>{FOOTER_SUPPORT.hours}</span>
+          <h3 className="pb-0.5 font-semibold text-foreground">{support.title}</h3>
+          <span className="text-[15px] font-semibold text-foreground">{support.phone}</span>
+          <span>{support.email}</span>
+          <span>{support.hours}</span>
         </div>
       </div>
 
       <div className="border-t border-footer-border">
         <div className="mx-auto flex max-w-page items-center justify-between px-10 py-4 text-[12.5px] text-muted">
-          <span>{FOOTER_COPYRIGHT}</span>
+          <span>{copyright}</span>
           <span>
             {features.isAutomaticPaymentEnabled
               ? FOOTER_PAYMENT_METHODS_LABELS.withWallets

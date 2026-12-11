@@ -1,3 +1,5 @@
+import { getPageContent } from "@/app/shared/page-content/api/get-page-content";
+import { PAGE_CONTENT_KEY } from "@/app/shared/page-content/constants/page-content.constants";
 import { InfoCard } from "../components/info-card/info-card";
 import { InfoPageHeader } from "../components/info-page-header/info-page-header";
 import { buildInfoMetadataHelper } from "../helpers/build-info-metadata";
@@ -6,43 +8,43 @@ import { ContactsChannels } from "./components/contacts-channels/contacts-channe
 import { ContactsForm } from "./components/contacts-form/contacts-form";
 import { ContactsMap } from "./components/contacts-map/contacts-map";
 import { ContactsRequisites } from "./components/contacts-requisites/contacts-requisites";
-import {
-  CONTACTS_CHANNELS,
-  CONTACTS_FORM_TITLE,
-  CONTACTS_LEAD,
-  CONTACTS_REQUISITES,
-  CONTACTS_REQUISITES_TITLE,
-  CONTACTS_SHOWROOM_LINES,
-  CONTACTS_SHOWROOM_TITLE,
-  CONTACTS_TITLE,
-} from "./constants/contacts.constants";
+import { parseContactsContentHelper } from "./helpers/parse-contacts-content";
 
-export const metadata = buildInfoMetadataHelper(INFO_CONTACTS_PATH, CONTACTS_TITLE, CONTACTS_LEAD);
+export const generateMetadata = async () => {
+  const { title, lead } = await getPageContent(
+    PAGE_CONTENT_KEY.contacts,
+    parseContactsContentHelper
+  );
 
-const ContactsPage = () => {
+  return buildInfoMetadataHelper(INFO_CONTACTS_PATH, title, lead);
+};
+
+const ContactsPage = async () => {
+  const content = await getPageContent(PAGE_CONTENT_KEY.contacts, parseContactsContentHelper);
+
   return (
     <>
-      <InfoPageHeader title={CONTACTS_TITLE} lead={CONTACTS_LEAD} />
+      <InfoPageHeader title={content.title} lead={content.lead} />
 
-      <ContactsChannels channels={CONTACTS_CHANNELS} />
+      <ContactsChannels channels={content.channels} />
 
       <div className="grid gap-3 lg:grid-cols-[1.1fr_1fr] lg:gap-4">
-        <InfoCard title={CONTACTS_SHOWROOM_TITLE}>
+        <InfoCard title={content.showroomTitle}>
           <ContactsMap />
           <address className="flex flex-col text-pretty text-sm not-italic leading-[1.65] text-muted">
-            {CONTACTS_SHOWROOM_LINES.map((line) => (
+            {content.showroomLines.map((line) => (
               <span key={line}>{line}</span>
             ))}
           </address>
         </InfoCard>
 
-        <InfoCard title={CONTACTS_FORM_TITLE}>
+        <InfoCard title={content.formTitle}>
           <ContactsForm />
         </InfoCard>
       </div>
 
-      <InfoCard title={CONTACTS_REQUISITES_TITLE}>
-        <ContactsRequisites requisites={CONTACTS_REQUISITES} />
+      <InfoCard title={content.requisitesTitle}>
+        <ContactsRequisites requisites={content.requisites} />
       </InfoCard>
     </>
   );

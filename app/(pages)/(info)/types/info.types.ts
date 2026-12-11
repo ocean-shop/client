@@ -18,3 +18,17 @@ export type InfoDocumentSection = {
   title: string;
   text: string;
 };
+
+/** Editable copy of a legal document page. */
+export type InfoDocumentContent = {
+  title: string;
+  edition: string;
+  sections: InfoDocumentSection[];
+};
+
+/** `{ icon, title, text }` card of the editable copy: values, payment methods. */
+export type InfoIconCard = {
+  icon: string;
+  title: string;
+  text: string;
+};

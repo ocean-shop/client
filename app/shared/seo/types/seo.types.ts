@@ -13,6 +13,8 @@ export type SeoImage = {
 };
 
 export type SeoMetadataInput = Partial<SeoFields> & {
+  /** Site name for the title suffix and the default share card. */
+  site: SiteSeo;
   /** Shown when no `metaTitle` is set; the site name is appended either way. */
   title: string;
   /** Plain text shown when no `metaDescription` is set; trimmed to snippet length. */
@@ -24,3 +26,9 @@ export type SeoMetadataInput = Partial<SeoFields> & {
 
 /** A schema.org node serialized into a `<script type="application/ld+json">` tag. */
 export type JsonLdData = { "@context": string } & Record<string, unknown>;
+
+/** Site-wide name and description from the editable `site` copy. */
+export type SiteSeo = {
+  siteName: string;
+  description: string;
+};

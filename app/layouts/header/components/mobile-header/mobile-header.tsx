@@ -17,7 +17,7 @@ const NavDrawer = dynamic(
   { ssr: false }
 );
 
-export const MobileHeader = ({ categories }: MobileHeaderProps) => {
+export const MobileHeader = ({ categories, support }: MobileHeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -56,7 +56,7 @@ export const MobileHeader = ({ categories }: MobileHeaderProps) => {
         ))}
       </div>
 
-      <NavDrawer isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+      <NavDrawer isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} support={support} />
     </header>
   );
 };

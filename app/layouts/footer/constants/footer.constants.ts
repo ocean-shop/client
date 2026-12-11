@@ -1,4 +1,8 @@
-import { SUPPORT_EMAIL, SUPPORT_PHONE } from "@/app/shared/support/constants/support.constants";
+import {
+  SUPPORT_EMAIL,
+  SUPPORT_HOURS,
+  SUPPORT_PHONE,
+} from "@/app/shared/support/constants/support.constants";
 import type { FooterLinkColumn, FooterSupportInfo } from "../types/footer.types";
 
 export const FOOTER_BRAND_DESCRIPTION =
@@ -28,7 +32,7 @@ export const FOOTER_SUPPORT: FooterSupportInfo = {
   title: "Підтримка",
   phone: SUPPORT_PHONE,
   email: SUPPORT_EMAIL,
-  hours: "Щодня, 24/7",
+  hours: SUPPORT_HOURS,
 };
 
 const FOOTER_CARD_PAYMENT_METHODS = ["VISA", "Mastercard"];

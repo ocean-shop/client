@@ -3,6 +3,9 @@ import { CABINET_FAVORITES_PATH } from "@/app/(pages)/cabinet/constants/cabinet.
 import { AUTH_CABINET_PAGE_PATH } from "@/app/shared/auth/constants/auth.constants";
 import { buildCatalogCategoryHrefHelper } from "@/app/shared/catalog-categories/helpers/build-catalog-category-href";
 import { getCatalogCategoryTreeHelper } from "@/app/shared/catalog-categories/helpers/get-catalog-category-tree";
+import { getPageContent } from "@/app/shared/page-content/api/get-page-content";
+import { PAGE_CONTENT_KEY } from "@/app/shared/page-content/constants/page-content.constants";
+import { parseSupportContactsHelper } from "@/app/shared/support/helpers/parse-support-contacts";
 import { MaterialIcon } from "@/app/ui/material-icon/material-icon";
 import { CatalogPanel } from "./components/catalog-panel/catalog-panel";
 import { HeaderCart } from "./components/header-cart/header-cart";
@@ -16,11 +19,14 @@ import {
 } from "./constants/header.constants";
 
 export const Header = async () => {
-  const categoryTree = await getCatalogCategoryTreeHelper();
+  const [categoryTree, support] = await Promise.all([
+    getCatalogCategoryTreeHelper(),
+    getPageContent(PAGE_CONTENT_KEY.site, parseSupportContactsHelper),
+  ]);
 
   return (
     <>
-      <MobileHeader categories={categoryTree} />
+      <MobileHeader categories={categoryTree} support={support} />
 
       <header className="sticky top-0 z-30 hidden lg:block bg-background">
         <div className="mx-auto flex max-w-page items-center gap-7 px-10 py-5">

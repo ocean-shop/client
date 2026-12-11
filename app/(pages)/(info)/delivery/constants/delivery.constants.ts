@@ -1,5 +1,8 @@
-import type { InfoFeatureItem } from "../../components/info-feature-list/types/info-feature-list.types";
-import type { DeliveryPaymentMethod } from "../components/delivery-payments/types/delivery-payments.types";
+import type {
+  DeliveryFeatureFlag,
+  DeliveryMethodItem,
+  DeliveryPaymentItem,
+} from "../types/delivery.types";
 
 export const DELIVERY_TITLE = "Доставка та оплата";
 export const DELIVERY_LEAD =
@@ -7,16 +10,7 @@ export const DELIVERY_LEAD =
 
 export const DELIVERY_METHODS_TITLE = "Способи доставки";
 
-/** Listed only while the shop has Ukrposhta delivery on. */
-export const DELIVERY_UKRPOSHTA_METHOD: InfoFeatureItem = {
-  icon: "local_post_office",
-  title: "Укрпошта",
-  text: "Відділення у кожному населеному пункті, зокрема в селах.",
-  value: "50 ₴",
-  caption: "2–5 днів",
-};
-
-export const DELIVERY_METHODS: InfoFeatureItem[] = [
+export const DELIVERY_METHODS: DeliveryMethodItem[] = [
   {
     icon: "store",
     title: "Нова Пошта, відділення",
@@ -38,7 +32,14 @@ export const DELIVERY_METHODS: InfoFeatureItem[] = [
     value: "120 ₴",
     caption: "1–2 дні",
   },
-  DELIVERY_UKRPOSHTA_METHOD,
+  {
+    icon: "local_post_office",
+    title: "Укрпошта",
+    text: "Відділення у кожному населеному пункті, зокрема в селах.",
+    value: "50 ₴",
+    caption: "2–5 днів",
+    requiredFeature: "isUkrposhtaEnabled",
+  },
   {
     icon: "storefront",
     title: "Самовивіз з шоуруму",
@@ -50,20 +51,18 @@ export const DELIVERY_METHODS: InfoFeatureItem[] = [
 
 export const DELIVERY_PAYMENTS_TITLE = "Оплата";
 
-/** Listed only while the shop has automatic payments on. */
-export const DELIVERY_WALLET_PAYMENT_METHOD: DeliveryPaymentMethod = {
-  icon: "contactless",
-  title: "Apple Pay та Google Pay",
-  text: "Оплата в один дотик без введення даних картки.",
-};
-
-export const DELIVERY_PAYMENT_METHODS: DeliveryPaymentMethod[] = [
+export const DELIVERY_PAYMENT_METHODS: DeliveryPaymentItem[] = [
   {
     icon: "credit_card",
     title: "Банківська картка",
     text: "Visa, Mastercard онлайн. Кошти списуються після підтвердження замовлення.",
   },
-  DELIVERY_WALLET_PAYMENT_METHOD,
+  {
+    icon: "contactless",
+    title: "Apple Pay та Google Pay",
+    text: "Оплата в один дотик без введення даних картки.",
+    requiredFeature: "isAutomaticPaymentEnabled",
+  },
   {
     icon: "payments",
     title: "Накладений платіж",
@@ -88,3 +87,9 @@ export const DELIVERY_PAYMENT_METHODS: DeliveryPaymentMethod[] = [
 
 export const DELIVERY_NOTE =
   "Після оплати ви отримаєте фіскальний чек на email або в SMS. Номер ТТН надсилаємо одразу після передачі посилки перевізнику.";
+
+/** `requiresFeature` values of the editable copy (backend flag names) → storefront flags. */
+export const DELIVERY_REQUIRED_FEATURES: Record<string, DeliveryFeatureFlag> = {
+  useUkrposhta: "isUkrposhtaEnabled",
+  useAutomaticPayment: "isAutomaticPaymentEnabled",
+};
