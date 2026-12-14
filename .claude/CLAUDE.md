@@ -6,7 +6,8 @@ orders, favorites) plus static info pages. The UI is in Ukrainian (`<html lang="
 All data comes from the separate Ocean Shop backend at `API_BASE_URL`, scoped to one shop by `SHOP_ID`.
 
 Stack: Next.js 16 (App Router, React Compiler, `proxy.ts`), React 19, TypeScript (strict),
-Tailwind CSS 4, TanStack Query 5. No test runner is set up.
+Tailwind CSS 4, TanStack Query 5. Unit tests: Vitest + React Testing Library (jsdom), with a 70%
+coverage gate.
 
 Detailed rules live in `.claude/rules/` and are loaded automatically:
 
@@ -39,14 +40,22 @@ npm run start             # serve the production build (run `build` first)
 npm run lint              # ESLint (next core-web-vitals + typescript configs)
 npm run format            # Prettier — write
 npm run format:check      # Prettier — check only
-npm run check             # lint + format:check + build — exactly what CI runs
+npm run test              # Vitest, single run
+npm run test:watch        # Vitest in watch mode
+npm run test:coverage     # Vitest with v8 coverage; fails below 70% on any metric
+npm run check             # lint + format:check + test:coverage + build — what CI runs
 
 npm run icons:subset      # rebuild the Material Symbols font after using a new icon name
 npm run fonts:subset      # rebuild the Inter / Unbounded font subsets
 ```
 
-There is no `test` script. Don't add or write unit tests unless asked; verify changes with
-`npm run check` and by exercising the running app.
+Tests sit next to the code as `<name>.test.ts(x)` and import `describe` / `it` / `vi` from `vitest`
+explicitly. Shared mocks (`next/headers`, `next/navigation`, `next/cache`, `next/image`) are set up
+in `test/setup.ts`; helpers live in `test/utils` (`renderWithProviders`, `mockFetch`,
+`resolveAsyncTree` for pages that nest async Server Components) and fixtures in `test/fixtures`.
+Coverage thresholds and exclusions (types, constants, route files) are in `vitest.config.mts`.
+Don't add or write unit tests unless asked, but a change must not drop coverage below the gate;
+verify changes with `npm run check` and by exercising the running app.
 
 `npm run build` needs a reachable `API_BASE_URL` and a `SHOP_ID` — without them prerendering hangs
 on page fetches.
@@ -88,7 +97,7 @@ push and PR):
 
 ```bash
 npm ci            # only if dependencies changed
-npm run check     # lint → format:check → build
+npm run check     # lint → format:check → test:coverage → build
 ```
 
 - Fix lint and type errors instead of disabling rules or adding `@ts-ignore` / `eslint-disable`.
