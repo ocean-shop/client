@@ -15,6 +15,8 @@ Detailed rules live in `.claude/rules/` and are loaded automatically:
 - `rules/code-style.md` — naming, formatting, imports, preferred patterns and anti-patterns
 - `rules/security.md` — secrets, env vars, input validation, files never to edit
 - `rules/git-workflow.md` — branches, commits, PRs (only when working with git)
+- `rules/testing.md` — unit tests: layout, `test/` helpers, what to cover
+- `rules/e2e.md` — Playwright browser tests: mocked backend through the Next test proxy, `capture()`
 
 ## Next.js Version Warning
 
@@ -43,7 +45,8 @@ npm run format:check      # Prettier — check only
 npm run test              # Vitest, single run
 npm run test:watch        # Vitest in watch mode
 npm run test:coverage     # Vitest with v8 coverage; fails below 70% on any metric
-npm run check             # lint + format:check + test:coverage + build — what CI runs
+npm run e2e               # Playwright browser tests, mocked backend (first time: npx playwright install chromium)
+npm run check             # lint + format:check + test:coverage + build + e2e — what CI runs
 
 npm run icons:subset      # rebuild the Material Symbols font after using a new icon name
 npm run fonts:subset      # rebuild the Inter / Unbounded font subsets
@@ -58,7 +61,10 @@ Don't add or write unit tests unless asked, but a change must not drop coverage 
 verify changes with `npm run check` and by exercising the running app.
 
 `npm run build` needs a reachable `API_BASE_URL` and a `SHOP_ID` — without them prerendering hangs
-on page fetches.
+on page fetches. `npm run e2e` needs neither: it starts its own `next dev` on port 4302 (build
+folder `.next-e2e`, so it runs next to `npm run dev`) with fake env, and every backend call is
+answered by the test's mocks through Next's experimental test proxy (`E2E_TEST_PROXY`). Screenshots
+go to `test-results/screenshots/`.
 
 ## Code Conventions That Differ From Defaults
 
@@ -97,7 +103,7 @@ push and PR):
 
 ```bash
 npm ci            # only if dependencies changed
-npm run check     # lint → format:check → test:coverage → build
+npm run check     # lint → format:check → test:coverage → build → e2e
 ```
 
 - Fix lint and type errors instead of disabling rules or adding `@ts-ignore` / `eslint-disable`.
@@ -106,3 +112,14 @@ npm run check     # lint → format:check → test:coverage → build
   font file.
 - Before adding or changing a backend call, check the backend's OpenAPI spec at
   `${API_BASE_URL}/docs-json` to confirm the route, params and response shape.
+
+## Agent Pipeline (GitHub)
+
+Labelling an issue `agent` runs `.github/workflows/claude.yml`: an unattended orchestrator (playbook
+`.claude/agent/orchestrator.md`) delegates to the subagents in `.claude/agents/` (investigator →
+qa test-first, unit + e2e → coder → code/security/**visual** reviewers), checks every step with the
+scripts in `.claude/agent/scripts/` (diff guard, CI gate with browser tests and desktop + mobile
+screenshots, reviewer classifier) and ends with a PR to `develop` opened by `finalize.sh`, linking the
+screenshots artifact. The backend's OpenAPI spec is saved to `.agent/run/openapi.json` before the
+agents start. `@claude` in a PR comment runs fix mode. Run state lives in `.agent/run/` (gitignored).
+CI-only permissions and hooks: `.claude/agent/ci-settings.json`.

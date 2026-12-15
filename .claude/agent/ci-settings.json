@@ -1,0 +1,107 @@
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1",
+    "NEXT_TELEMETRY_DISABLED": "1"
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Edit(./.env*)",
+      "Write(./.env*)",
+      "Edit(./.github/**)",
+      "Write(./.github/**)",
+      "Edit(./.claude/**)",
+      "Write(./.claude/**)",
+      "Edit(./.gitattributes)",
+      "Write(./.gitattributes)",
+      "Edit(./.gitignore)",
+      "Write(./.gitignore)",
+      "Edit(./AGENTS.md)",
+      "Write(./AGENTS.md)",
+      "Edit(./package.json)",
+      "Write(./package.json)",
+      "Edit(./package-lock.json)",
+      "Write(./package-lock.json)",
+      "Edit(./next.config.ts)",
+      "Write(./next.config.ts)",
+      "Edit(./tsconfig*.json)",
+      "Write(./tsconfig*.json)",
+      "Edit(./eslint.config.mjs)",
+      "Write(./eslint.config.mjs)",
+      "Edit(./postcss.config.mjs)",
+      "Write(./postcss.config.mjs)",
+      "Edit(./vitest.config.mts)",
+      "Write(./vitest.config.mts)",
+      "Edit(./.prettierrc)",
+      "Write(./.prettierrc)",
+      "Edit(./.prettierignore)",
+      "Write(./.prettierignore)",
+      "Edit(./next-env.d.ts)",
+      "Write(./next-env.d.ts)",
+      "Edit(./playwright.config.ts)",
+      "Write(./playwright.config.ts)",
+      "Edit(./e2e/fixtures/**)",
+      "Write(./e2e/fixtures/**)",
+      "Edit(./e2e/constants/**)",
+      "Write(./e2e/constants/**)",
+      "Edit(./e2e/types/**)",
+      "Write(./e2e/types/**)",
+      "Edit(./test/setup.ts)",
+      "Write(./test/setup.ts)",
+      "Edit(./scripts/**)",
+      "Write(./scripts/**)",
+      "Edit(./certificates/**)",
+      "Write(./certificates/**)",
+      "Edit(./app/core/fonts/**)",
+      "Write(./app/core/fonts/**)",
+      "Edit(./.next/**)",
+      "Write(./.next/**)",
+      "Edit(./.next-e2e/**)",
+      "Write(./.next-e2e/**)",
+      "Edit(./coverage/**)",
+      "Write(./coverage/**)",
+      "Edit(./node_modules/**)",
+      "Write(./node_modules/**)",
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(npm update:*)",
+      "Bash(npm run icons:subset:*)",
+      "Bash(npm run fonts:subset:*)",
+      "Bash(npx playwright install:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git rebase:*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(gh:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/agent/scripts/hooks/format-on-edit.mjs\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/agent/scripts/hooks/require-result.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
