@@ -6,7 +6,7 @@ import { useState } from "react";
 import { buildCatalogCategoryHrefHelper } from "@/app/shared/catalog-categories/helpers/build-catalog-category-href";
 import { Button } from "@/app/ui/button/button";
 import { MaterialIcon } from "@/app/ui/material-icon/material-icon";
-import { HEADER_BRAND_NAME, HEADER_HOME_HREF } from "../../constants/header.constants";
+import { HeaderBrand } from "../header-brand/header-brand";
 import { HeaderSearch } from "../header-search/header-search";
 import { MOBILE_HEADER_OPEN_MENU_LABEL } from "./constants/mobile-header.constants";
 import type { MobileHeaderProps } from "./types/mobile-header.types";
@@ -17,7 +17,7 @@ const NavDrawer = dynamic(
   { ssr: false }
 );
 
-export const MobileHeader = ({ categories, support }: MobileHeaderProps) => {
+export const MobileHeader = ({ categories, support, logoUrl, siteName }: MobileHeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -32,12 +32,7 @@ export const MobileHeader = ({ categories, support }: MobileHeaderProps) => {
         >
           <MaterialIcon name="menu" className="text-2xl" />
         </Button>
-        <Link
-          href={HEADER_HOME_HREF}
-          className="font-heading text-lg font-semibold text-foreground"
-        >
-          {HEADER_BRAND_NAME}
-        </Link>
+        <HeaderBrand variant="mobile" logoUrl={logoUrl} siteName={siteName} />
       </div>
 
       <div className="px-4.5 pb-3">

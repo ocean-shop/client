@@ -6,19 +6,15 @@ import { getCatalogCategoryTreeHelper } from "@/app/shared/catalog-categories/he
 import { getPageContent } from "@/app/shared/page-content/api/get-page-content";
 import { PAGE_CONTENT_KEY } from "@/app/shared/page-content/constants/page-content.constants";
 import { parseSupportContactsHelper } from "@/app/shared/support/helpers/parse-support-contacts";
-import { MaterialIcon } from "@/app/ui/material-icon/material-icon";
 import { CatalogPanel } from "./components/catalog-panel/catalog-panel";
+import { HeaderBrand } from "./components/header-brand/header-brand";
 import { HeaderCart } from "./components/header-cart/header-cart";
 import { HeaderSearch } from "./components/header-search/header-search";
 import { MobileHeader } from "./components/mobile-header/mobile-header";
-import {
-  HEADER_BRAND_NAME,
-  HEADER_CABINET_LABEL,
-  HEADER_FAVORITES_LABEL,
-  HEADER_HOME_HREF,
-} from "./constants/header.constants";
+import { HEADER_CABINET_LABEL, HEADER_FAVORITES_LABEL } from "./constants/header.constants";
+import type { HeaderProps } from "./types/header.types";
 
-export const Header = async () => {
+export const Header = async ({ logoUrl, siteName }: HeaderProps) => {
   const [categoryTree, support] = await Promise.all([
     getCatalogCategoryTreeHelper(),
     getPageContent(PAGE_CONTENT_KEY.site, parseSupportContactsHelper),
@@ -26,19 +22,16 @@ export const Header = async () => {
 
   return (
     <>
-      <MobileHeader categories={categoryTree} support={support} />
+      <MobileHeader
+        categories={categoryTree}
+        support={support}
+        logoUrl={logoUrl}
+        siteName={siteName}
+      />
 
       <header className="sticky top-0 z-30 hidden lg:block bg-background">
         <div className="mx-auto flex max-w-page items-center gap-7 px-10 py-5">
-          <Link href={HEADER_HOME_HREF} className="flex items-center gap-2">
-            <MaterialIcon
-              name="waves"
-              className="flex h-[26px] w-[26px] items-center justify-center rounded-lg bg-accent text-[17px] text-white"
-            />
-            <span className="font-heading text-[19px] font-semibold tracking-tight text-foreground">
-              {HEADER_BRAND_NAME}
-            </span>
-          </Link>
+          <HeaderBrand variant="desktop" logoUrl={logoUrl} siteName={siteName} />
 
           <CatalogPanel categories={categoryTree} />
 

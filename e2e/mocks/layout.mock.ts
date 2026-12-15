@@ -1,6 +1,6 @@
 import type { ApiMock } from "../types/e2e.types";
 
-/** GET /settings/shops-client/:shopId. Every feature off and the default colors. */
+/** GET /settings/shops-client/:shopId. Every feature off, the default colors and no logo. */
 export const E2E_SHOP_SETTINGS = {
   useUkrposhta: false,
   usePhoneLogin: false,
@@ -8,6 +8,7 @@ export const E2E_SHOP_SETTINGS = {
   useOneClickPurchase: false,
   useCoupons: false,
   colorScheme: {},
+  logoUrl: null,
 };
 
 /** GET /catalog/categories-client: two parents, one with a child. */

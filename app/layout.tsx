@@ -91,7 +91,7 @@ const RootLayout = async ({ children }: LayoutProps<"/">) => {
         <ShopFeaturesProvider features={shopSettings.features}>
           <ToastProvider>
             <QueryProvider>
-              <Header />
+              <Header logoUrl={shopSettings.logoUrl} siteName={site.siteName} />
               {/* Grows to fill short pages so the footer stays at the bottom of the viewport. */}
               <main className="flex flex-1 flex-col">{children}</main>
               <Footer features={shopSettings.features} />
