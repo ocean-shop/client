@@ -5,10 +5,10 @@ import { getCatalogCategoryTreeHelper } from "@/app/shared/catalog-categories/he
 import type { CatalogCategoryTree } from "@/app/shared/catalog-categories/types/catalog-categories.types";
 import { getPageContent } from "@/app/shared/page-content/api/get-page-content";
 import type { PageContentParser } from "@/app/shared/page-content/types/page-content.types";
-import { getShopSettings } from "@/app/shared/shop-settings/api/get-shop-settings";
-import { SHOP_SETTINGS_FALLBACK } from "@/app/shared/shop-settings/constants/shop-settings.constants";
 import { searchProductsAction } from "@/app/shared/products/actions/search-products";
 import type { ProductSearchItem } from "@/app/shared/products/types/products.types";
+import { getShopSettings } from "@/app/shared/shop-settings/api/get-shop-settings";
+import { SHOP_SETTINGS_FALLBACK } from "@/app/shared/shop-settings/constants/shop-settings.constants";
 import { buildCartItem, buildCategory, VARIATION_ID } from "@/test/fixtures/products";
 import { mockRouter, navigationState } from "@/test/mocks/next-navigation";
 import { ALL_SHOP_FEATURES, renderWithProviders } from "@/test/utils/render";
@@ -16,8 +16,8 @@ import { resolveAsyncTree } from "@/test/utils/resolve-async-tree";
 import { BottomTabBar } from "./bottom-tab-bar/bottom-tab-bar";
 import { getBottomTabBarActiveItemsHelper } from "./bottom-tab-bar/helpers/get-bottom-tab-bar-active-items";
 import { Footer } from "./footer/footer";
-import { HeaderSearch } from "./header/components/header-search/header-search";
 import { HEADER_LOGO_ALT } from "./header/components/header-logo/constants/header-logo.constants";
+import { HeaderSearch } from "./header/components/header-search/header-search";
 import { HEADER_BRAND_NAME } from "./header/constants/header.constants";
 import { Header } from "./header/header";
 import { LazyCartModal } from "./lazy-cart-modal/lazy-cart-modal";
@@ -154,7 +154,7 @@ describe("HeaderSearch", () => {
 describe("Header logo", () => {
   const LOGO_URL = "https://res.cloudinary.com/shop/image/upload/logo.png";
 
-  it("shows the API logo instead of the built-in one, next to the brand name", async () => {
+  it("shows only the API logo image, without the built-in tile or the brand text", async () => {
     vi.mocked(getShopSettings).mockResolvedValue({ ...SHOP_SETTINGS_FALLBACK, logoUrl: LOGO_URL });
     await renderHeader();
 
@@ -162,14 +162,15 @@ describe("Header logo", () => {
 
     expect(logo).toHaveAttribute("src", LOGO_URL);
     expect(screen.queryByText("waves")).not.toBeInTheDocument();
-    expect(screen.getByText(HEADER_BRAND_NAME, { selector: "header span" })).toBeInTheDocument();
+    expect(screen.queryByText(HEADER_BRAND_NAME, { selector: "header span" })).toBeNull();
     expect(logo.closest("a")).toHaveAttribute("href", "/");
   });
 
-  it("keeps the built-in logo when logoUrl is null", async () => {
+  it("keeps the built-in logo and brand text when logoUrl is null", async () => {
     await renderHeader();
 
     expect(screen.getByText("waves")).toBeInTheDocument();
+    expect(screen.getByText(HEADER_BRAND_NAME, { selector: "header span" })).toBeInTheDocument();
     expect(screen.queryByRole("img", { name: HEADER_LOGO_ALT })).not.toBeInTheDocument();
   });
 });

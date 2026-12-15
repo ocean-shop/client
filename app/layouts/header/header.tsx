@@ -13,7 +13,6 @@ import { HeaderLogo } from "./components/header-logo/header-logo";
 import { HeaderSearch } from "./components/header-search/header-search";
 import { MobileHeader } from "./components/mobile-header/mobile-header";
 import {
-  HEADER_BRAND_NAME,
   HEADER_CABINET_LABEL,
   HEADER_FAVORITES_LABEL,
   HEADER_HOME_HREF,
@@ -34,9 +33,6 @@ export const Header = async () => {
         <div className="mx-auto flex max-w-page items-center gap-7 px-10 py-5">
           <Link href={HEADER_HOME_HREF} className="flex items-center gap-2">
             <HeaderLogo logoUrl={logoUrl} />
-            <span className="font-heading text-[19px] font-semibold tracking-tight text-foreground">
-              {HEADER_BRAND_NAME}
-            </span>
           </Link>
 
           <CatalogPanel categories={categoryTree} />

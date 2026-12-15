@@ -19,9 +19,10 @@ test.describe("Header logo", () => {
     } else {
       await expect(logo).toBeVisible();
       // Only the visible desktop header has the banner role; the mobile one is display: none.
+      // The logo replaces the brand text; the img alt is not text, so getByText doesn't match it.
       await expect(
         page.getByRole("banner").getByText(HEADER_BRAND_NAME, { exact: true })
-      ).toBeVisible();
+      ).toHaveCount(0);
     }
     expect(api.callsTo(`/settings/shops-client/${E2E_SHOP_ID}`)).not.toHaveLength(0);
     await capture("logo-from-api");
@@ -34,7 +35,10 @@ test.describe("Header logo", () => {
 
     await expect(page.getByRole("img", { name: HEADER_LOGO_ALT })).toHaveCount(0);
     if (test.info().project.name !== "mobile") {
-      await expect(page.getByRole("banner").getByText("waves", { exact: true })).toBeVisible();
+      const banner = page.getByRole("banner");
+
+      await expect(banner.getByText("waves", { exact: true })).toBeVisible();
+      await expect(banner.getByText(HEADER_BRAND_NAME, { exact: true })).toBeVisible();
     }
     await capture("logo-fallback");
   });
