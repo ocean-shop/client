@@ -8,7 +8,11 @@ export const E2E_SHOP_SETTINGS = {
   useOneClickPurchase: false,
   useCoupons: false,
   colorScheme: {},
+  logoUrl: null,
 };
+
+/** An allow-listed host, so `next/image` accepts it (answered with a 1×1 PNG). */
+export const E2E_LOGO_URL = "https://res.cloudinary.com/e2e/image/upload/logo.png";
 
 /** GET /catalog/categories-client: two parents, one with a child. */
 export const E2E_CATEGORIES = [

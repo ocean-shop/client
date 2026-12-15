@@ -1,3 +1,4 @@
+import { readRemoteImageUrlHelper } from "@/app/core/images/helpers/read-remote-image-url";
 import { SHOP_SETTINGS_FALLBACK } from "../constants/shop-settings.constants";
 import type { ShopSettings, ShopSettingsResponse } from "../types/shop-settings.types";
 import { parseShopColorSchemeHelper } from "./parse-shop-color-scheme";
@@ -15,5 +16,6 @@ export const parseShopSettingsHelper = (response: ShopSettingsResponse | null): 
       isCouponsEnabled: response.useCoupons === true,
     },
     colorScheme: parseShopColorSchemeHelper(response.colorScheme),
+    logoUrl: readRemoteImageUrlHelper(response.logoUrl),
   };
 };

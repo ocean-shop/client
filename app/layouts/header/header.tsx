@@ -6,9 +6,10 @@ import { getCatalogCategoryTreeHelper } from "@/app/shared/catalog-categories/he
 import { getPageContent } from "@/app/shared/page-content/api/get-page-content";
 import { PAGE_CONTENT_KEY } from "@/app/shared/page-content/constants/page-content.constants";
 import { parseSupportContactsHelper } from "@/app/shared/support/helpers/parse-support-contacts";
-import { MaterialIcon } from "@/app/ui/material-icon/material-icon";
+import { getShopSettings } from "@/app/shared/shop-settings/api/get-shop-settings";
 import { CatalogPanel } from "./components/catalog-panel/catalog-panel";
 import { HeaderCart } from "./components/header-cart/header-cart";
+import { HeaderLogo } from "./components/header-logo/header-logo";
 import { HeaderSearch } from "./components/header-search/header-search";
 import { MobileHeader } from "./components/mobile-header/mobile-header";
 import {
@@ -19,9 +20,10 @@ import {
 } from "./constants/header.constants";
 
 export const Header = async () => {
-  const [categoryTree, support] = await Promise.all([
+  const [categoryTree, support, { logoUrl }] = await Promise.all([
     getCatalogCategoryTreeHelper(),
     getPageContent(PAGE_CONTENT_KEY.site, parseSupportContactsHelper),
+    getShopSettings(),
   ]);
 
   return (
@@ -31,10 +33,7 @@ export const Header = async () => {
       <header className="sticky top-0 z-30 hidden lg:block bg-background">
         <div className="mx-auto flex max-w-page items-center gap-7 px-10 py-5">
           <Link href={HEADER_HOME_HREF} className="flex items-center gap-2">
-            <MaterialIcon
-              name="waves"
-              className="flex h-[26px] w-[26px] items-center justify-center rounded-lg bg-accent text-[17px] text-white"
-            />
+            <HeaderLogo logoUrl={logoUrl} />
             <span className="font-heading text-[19px] font-semibold tracking-tight text-foreground">
               {HEADER_BRAND_NAME}
             </span>

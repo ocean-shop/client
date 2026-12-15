@@ -1,15 +1,5 @@
-import {
-  REMOTE_IMAGE_HOSTS,
-  REMOTE_IMAGE_PROTOCOL,
-} from "@/app/core/images/constants/remote-image-hosts.constants";
+import { readRemoteImageUrlHelper } from "@/app/core/images/helpers/read-remote-image-url";
 
 /** An `https` image on a host `next/image` is allowed to optimize, or `fallback`. */
-export const readContentImageUrlHelper = (value: unknown, fallback: string): string => {
-  if (typeof value !== "string" || !URL.canParse(value)) return fallback;
-
-  const { protocol, hostname } = new URL(value);
-
-  return protocol === `${REMOTE_IMAGE_PROTOCOL}:` && REMOTE_IMAGE_HOSTS.includes(hostname)
-    ? value
-    : fallback;
-};
+export const readContentImageUrlHelper = (value: unknown, fallback: string): string =>
+  readRemoteImageUrlHelper(value) ?? fallback;

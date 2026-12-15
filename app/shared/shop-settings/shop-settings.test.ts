@@ -40,6 +40,27 @@ describe("parseShopSettingsHelper", () => {
 
   it("falls back for a missing body", () => {
     expect(parseShopSettingsHelper(null)).toBe(SHOP_SETTINGS_FALLBACK);
+    expect(parseShopSettingsHelper(null).logoUrl).toBeNull();
+    expect(SHOP_SETTINGS_FALLBACK.logoUrl).toBeNull();
+  });
+
+  it.each([
+    "https://res.cloudinary.com/shop/image/upload/logo.png",
+    "https://images.unsplash.com/photo-1?w=100",
+  ])("keeps the valid https logo %s", (logoUrl) => {
+    expect(parseShopSettingsHelper({ logoUrl }).logoUrl).toBe(logoUrl);
+  });
+
+  it.each([
+    ["null", null],
+    ["missing", undefined],
+    ["a number", 42],
+    ["an object", { url: "https://res.cloudinary.com/logo.png" }],
+    ["not a url", "not a url"],
+    ["http", "http://res.cloudinary.com/logo.png"],
+    ["a disallowed host", "https://evil.example.com/logo.png"],
+  ])("drops a logo that is %s", (_name, logoUrl) => {
+    expect(parseShopSettingsHelper({ useCoupons: true, logoUrl }).logoUrl).toBeNull();
   });
 });
 
@@ -60,6 +81,13 @@ describe("getShopSettings", () => {
       features: { isCouponsEnabled: true },
     });
     expect(getFetchCall(fetchMock).url).toBe("https://api.test/settings/shops-client/shop-test");
+  });
+
+  it("returns the logo from the body", async () => {
+    const logoUrl = "https://res.cloudinary.com/shop/image/upload/logo.png";
+    mockFetch(jsonResponse({ logoUrl }));
+
+    await expect(getShopSettings()).resolves.toMatchObject({ logoUrl });
   });
 
   it("falls back when the API fails", async () => {

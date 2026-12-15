@@ -29,6 +29,7 @@ export type ShopSettingsResponse = {
   useOneClickPurchase?: unknown;
   useCoupons?: unknown;
   colorScheme?: unknown;
+  logoUrl?: unknown;
 };
 
 /** Optional storefront features the shop admin switches on and off. */
@@ -44,4 +45,6 @@ export type ShopFeatures = {
 export type ShopSettings = {
   features: ShopFeatures;
   colorScheme: ShopColorScheme;
+  /** Allow-listed `https` logo image, or `null` to keep the built-in logo. */
+  logoUrl: string | null;
 };
