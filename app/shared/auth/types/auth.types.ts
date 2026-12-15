@@ -5,6 +5,9 @@ export type RequestClientOtpRequest = {
   login: string;
 };
 
+/** What the action sends: the shop picks the code email's copy (the API's defaults without it). */
+export type RequestClientOtpPayload = RequestClientOtpRequest & { shopId?: string };
+
 export type RequestClientOtpResult = ApiActionResult;
 
 export type VerifyClientOtpRequest = RequestClientOtpRequest & {

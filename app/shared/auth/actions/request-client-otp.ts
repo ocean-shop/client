@@ -1,13 +1,17 @@
 "use server";
 
-import { API_JSON_HEADERS } from "@/app/core/api/constants/api.constants";
+import { API_JSON_HEADERS, API_SHOP_ID } from "@/app/core/api/constants/api.constants";
 import { getShopSettings } from "@/app/shared/shop-settings/api/get-shop-settings";
 import {
   AUTH_CLIENT_API_URL,
   AUTH_EMAIL_LOGIN_MARKER,
   AUTH_PHONE_LOGIN_DISABLED_FAILURE,
 } from "../constants/auth.constants";
-import type { RequestClientOtpRequest, RequestClientOtpResult } from "../types/auth.types";
+import type {
+  RequestClientOtpPayload,
+  RequestClientOtpRequest,
+  RequestClientOtpResult,
+} from "../types/auth.types";
 
 /**
  * Sends a one-time code to the email or phone, creating the user if they do not exist yet. Runs as
@@ -24,10 +28,15 @@ export const requestClientOtpAction = async (
     return AUTH_PHONE_LOGIN_DISABLED_FAILURE;
   }
 
+  const payload: RequestClientOtpPayload = {
+    login,
+    ...(API_SHOP_ID ? { shopId: API_SHOP_ID } : {}),
+  };
+
   const response = await fetch(`${AUTH_CLIENT_API_URL}/request-otp`, {
     method: "POST",
     headers: API_JSON_HEADERS,
-    body: JSON.stringify(body),
+    body: JSON.stringify(payload),
     cache: "no-store",
   });
 

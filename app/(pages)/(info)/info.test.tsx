@@ -253,6 +253,7 @@ describe("ContactsForm", () => {
       username: "Олена",
       contact: "0501234567",
       message: "Де замовлення?",
+      shopId: "shop-test",
     });
     expect(screen.getByLabelText(/^Ім’я/)).toHaveValue("");
   });

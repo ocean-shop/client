@@ -78,6 +78,10 @@ describe("requestClientOtpAction", () => {
       ok: true,
     });
     expect(getFetchCall(fetchMock).url).toBe("https://api.test/user/auth/client/request-otp");
+    expect(JSON.parse(String(getFetchCall(fetchMock).init.body))).toEqual({
+      login: "a@b.c",
+      shopId: "shop-test",
+    });
   });
 
   it("refuses phone logins while the shop has them off", async () => {
