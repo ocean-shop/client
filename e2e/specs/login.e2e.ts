@@ -5,6 +5,7 @@ import {
   LOGIN_IDENTIFIER_STEP_SUBMIT_LABEL,
   LOGIN_IDENTIFIER_STEP_TITLE,
 } from "../../app/(pages)/login/components/login-view/components/login-identifier-step/constants/login-identifier-step.constants";
+import { E2E_SHOP_ID } from "../constants/e2e.constants";
 import { expect, test } from "../fixtures/test";
 
 const REQUEST_OTP_PATH = "/user/auth/client/request-otp";
@@ -24,7 +25,7 @@ test.describe("Login page", () => {
     await expect(page.getByText(LOGIN_CODE_STEP_TITLE)).toBeVisible();
     // Sent by a server action: the request never left the Next server, yet the mock saw it.
     expect(api.callsTo(REQUEST_OTP_PATH, "POST").map((call) => call.body)).toEqual([
-      { login: "client@e2e.test" },
+      { login: "client@e2e.test", shopId: E2E_SHOP_ID },
     ]);
     await capture("code-step");
   });

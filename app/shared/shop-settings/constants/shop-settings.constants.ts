@@ -74,4 +74,5 @@ export const SHOP_SETTINGS_HEX_COLOR_PATTERN = /^#[0-9a-fA-F]{6}$/;
 export const SHOP_SETTINGS_FALLBACK: ShopSettings = {
   features: SHOP_SETTINGS_FALLBACK_FEATURES,
   colorScheme: SHOP_SETTINGS_DEFAULT_COLOR_SCHEME,
+  logoUrl: null,
 };
