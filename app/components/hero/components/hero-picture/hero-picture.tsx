@@ -1,12 +1,21 @@
 import { getImageProps } from "next/image";
-import { HERO_PICTURE_BLANK_IMAGE_SRC } from "./constants/hero-picture.constants";
+import {
+  HERO_PICTURE_BLANK_IMAGE_SRC,
+  HERO_PICTURE_DEFAULT_CLASS_NAME,
+} from "./constants/hero-picture.constants";
 import type { HeroPictureProps } from "./types/hero-picture.types";
 
 /**
  * The LCP image of one hero layout: eager + high priority, while the `<source>` keeps the
  * other layout's breakpoints from fetching it. Fills its positioned parent.
  */
-export const HeroPicture = ({ src, alt, sizes, hiddenMedia }: HeroPictureProps) => {
+export const HeroPicture = ({
+  src,
+  alt,
+  sizes,
+  hiddenMedia,
+  className = HERO_PICTURE_DEFAULT_CLASS_NAME,
+}: HeroPictureProps) => {
   const { props: imageProps } = getImageProps({
     src,
     alt,
@@ -14,7 +23,7 @@ export const HeroPicture = ({ src, alt, sizes, hiddenMedia }: HeroPictureProps) 
     sizes,
     loading: "eager",
     fetchPriority: "high",
-    className: "object-cover",
+    className,
   });
 
   return (

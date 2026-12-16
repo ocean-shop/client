@@ -3,5 +3,8 @@ export const MOBILE_HERO_IMAGE_URL =
 
 export const MOBILE_HERO_IMAGE_SIZES = "100vw";
 
+/** Same as the desktop hero: show a product photo whole and blend its white into the frame. */
+export const MOBILE_HERO_IMAGE_CLASS_NAME = "object-contain p-3 mix-blend-multiply";
+
 /** From `lg` the mobile hero is hidden, so its <picture> swaps to a blank image there. */
 export const MOBILE_HERO_IMAGE_HIDDEN_MEDIA = "(min-width: 1024px)";
