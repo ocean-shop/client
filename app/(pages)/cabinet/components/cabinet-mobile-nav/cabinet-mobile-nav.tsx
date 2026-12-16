@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useScrollActiveIntoView } from "@/app/core/hooks/use-scroll-active-into-view";
 import { useAuthUser } from "@/app/shared/auth/hooks/use-auth-user";
 import { Button } from "@/app/ui/button/button";
 import { MaterialIcon } from "@/app/ui/material-icon/material-icon";
@@ -16,6 +17,7 @@ import { useCabinetLogout } from "../../hooks/use-cabinet-logout";
 import { CabinetAvatar } from "../cabinet-avatar/cabinet-avatar";
 import { CabinetUserName } from "../cabinet-user-name/cabinet-user-name";
 import {
+  CABINET_MOBILE_NAV_CLASS_NAME,
   CABINET_MOBILE_NAV_SEGMENT_ACTIVE_CLASS_NAME,
   CABINET_MOBILE_NAV_SEGMENT_CLASS_NAME,
   CABINET_MOBILE_NAV_SEGMENT_IDLE_CLASS_NAME,
@@ -26,6 +28,8 @@ export const CabinetMobileNav = () => {
   const pathname = usePathname();
   const user = getCabinetUserDisplayHelper(useAuthUser());
   const { logout, isPending } = useCabinetLogout();
+  // Six tabs do not fit a phone, so bring the current section's tab into view.
+  const navRef = useScrollActiveIntoView<HTMLElement>(pathname);
 
   return (
     <div className="flex flex-col gap-3 border-y border-border-soft bg-background px-4 pb-3 pt-4 lg:hidden">
@@ -44,7 +48,7 @@ export const CabinetMobileNav = () => {
         </Button>
       </div>
 
-      <nav className="flex gap-1 overflow-x-auto rounded-xl bg-surface p-1 [scrollbar-width:none]">
+      <nav ref={navRef} className={CABINET_MOBILE_NAV_CLASS_NAME}>
         {CABINET_MENU_ITEMS.map((item) => {
           const isActive = isCabinetPathActiveHelper(item.href, pathname);
 

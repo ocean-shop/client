@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useScrollActiveIntoView } from "@/app/core/hooks/use-scroll-active-into-view";
 import { INFO_MENU_ITEMS } from "../../constants/info.constants";
 import {
   INFO_MOBILE_NAV_CHIP_ACTIVE_CLASS_NAME,
@@ -13,17 +13,8 @@ import {
 /** Mobile and tablet navigation between the info pages: a sticky row of chips. */
 export const InfoMobileNav = () => {
   const pathname = usePathname();
-  const navRef = useRef<HTMLElement>(null);
-
   // The row is wider than a phone, so bring the current page's chip into view.
-  useEffect(() => {
-    const nav = navRef.current;
-    const activeChip = nav?.querySelector<HTMLElement>('[aria-current="page"]');
-
-    if (!nav || !activeChip) return;
-
-    nav.scrollLeft = activeChip.offsetLeft - (nav.clientWidth - activeChip.offsetWidth) / 2;
-  }, [pathname]);
+  const navRef = useScrollActiveIntoView<HTMLElement>(pathname);
 
   return (
     <nav

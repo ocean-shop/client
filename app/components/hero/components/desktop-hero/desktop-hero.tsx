@@ -1,13 +1,14 @@
 import { getMainBannerProduct } from "@/app/shared/products/api/get-main-banner-product";
 import { buildProductHrefHelper } from "@/app/shared/products/helpers/build-product-href";
 import { ButtonLink } from "@/app/ui/button-link/button-link";
+import { HERO_CTA_ICON } from "../../constants/hero.constants";
 import type { HeroLayoutProps } from "../../types/hero.types";
 import { HeroEyebrow } from "../hero-eyebrow/hero-eyebrow";
 import { HeroPicture } from "../hero-picture/hero-picture";
 import { HeroPromoText } from "../hero-promo-text/hero-promo-text";
 import { DesktopHeroBenefits } from "./components/desktop-hero-benefits/desktop-hero-benefits";
 import {
-  DESKTOP_HERO_CTA_ICON,
+  DESKTOP_HERO_IMAGE_CLASS_NAME,
   DESKTOP_HERO_IMAGE_HIDDEN_MEDIA,
   DESKTOP_HERO_IMAGE_SIZES,
 } from "./constants/desktop-hero.constants";
@@ -45,7 +46,7 @@ export const DesktopHero = async ({ content }: HeroLayoutProps) => {
               <ButtonLink
                 href={buildProductHrefHelper(mainBannerProduct.slug)}
                 size="lg"
-                trailingIcon={DESKTOP_HERO_CTA_ICON}
+                trailingIcon={HERO_CTA_ICON}
               >
                 {content.ctaLabel}
               </ButtonLink>
@@ -59,6 +60,7 @@ export const DesktopHero = async ({ content }: HeroLayoutProps) => {
             alt={content.imageAlt}
             sizes={DESKTOP_HERO_IMAGE_SIZES}
             hiddenMedia={DESKTOP_HERO_IMAGE_HIDDEN_MEDIA}
+            className={DESKTOP_HERO_IMAGE_CLASS_NAME}
           />
         </div>
       </div>

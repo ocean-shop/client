@@ -59,7 +59,10 @@ const fillCart = () => {
   cartStore.add({ ...input, id: VARIATION_ID, variationLabel: "500 мл", image: null }, 1);
 };
 
-const renderHeader = async () => renderWithProviders(<>{await resolveAsyncTree(<Header />)}</>);
+const renderHeader = async () =>
+  renderWithProviders(
+    <>{await resolveAsyncTree(<Header logoUrl={null} siteName="Ocean Shop" />)}</>
+  );
 
 beforeEach(() => {
   vi.mocked(searchProductsAction).mockReset();

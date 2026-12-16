@@ -5,4 +5,7 @@ export type SendContactMessageRequest = {
   message: string;
 };
 
+/** What the action sends: the shop picks the email's copy (the API's defaults without it). */
+export type SendContactMessagePayload = SendContactMessageRequest & { shopId?: string };
+
 export type SendContactMessageResult = { ok: true } | { ok: false; status: number };
